@@ -60,8 +60,8 @@ import AdminNotifications from './pages/admin/AdminNotifications';
 
 function AuthLoading() {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-purple-50 via-white to-amber-50">
-      <div className="w-10 h-10 border-4 border-amber-400 border-t-transparent rounded-full animate-spin" />
+    <div className="min-h-screen flex items-center justify-center bg-[#FFF8EE]">
+      <div className="w-10 h-10 border-2 border-[#C9A227] border-t-transparent rounded-full animate-spin" />
     </div>
   );
 }
@@ -115,7 +115,7 @@ function AppRoutes() {
   return (
     <>
       <ScrollToTop />
-      <Navbar />
+      <Navbar onJoinClick={openJoin} />
       <Routes>
         {/* Public Pages */}
         <Route path="/" element={<PublicPageWrapper><Landing onJoinClick={openJoin} /></PublicPageWrapper>} />

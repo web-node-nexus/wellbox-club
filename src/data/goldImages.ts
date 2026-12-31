@@ -1,53 +1,50 @@
-// Real Gold Jewellery Images - Generated High Quality Images
+/** Real jewellery photography, hosted locally for reliable showroom display. */
 export const goldImages: Record<string, string> = {
-  // Necklaces
-  necklace1: 'https://image.qwenlm.ai/generated-images/b857601d-490d-4971-b37c-7f05cc5836cc/_result.png',
-  necklace2: 'https://image.qwenlm.ai/generated-images/332611c1-d3a8-4490-b58a-5e8b93d7291f/_result.png',
-  
-  // Rings
-  ring1: 'https://image.qwenlm.ai/generated-images/355d4aa3-9861-4604-be9c-3475efc615e5/_result.png',
-  
-  // Bangles/Bracelets
-  bangle1: 'https://image.qwenlm.ai/generated-images/c1b95211-f127-4764-948b-aafa97cb7723/_result.png',
-  
-  // Earrings
-  earring1: 'https://image.qwenlm.ai/generated-images/ebb7fd7d-9c81-4955-bfa2-b5c9d88d161d/_result.png',
-  
-  // Gold Coins & Bars
-  coin1: 'https://image.qwenlm.ai/generated-images/65b8b346-e8fb-49b4-9737-96bb6fff3068/_result.png',
-  coin2: 'https://image.qwenlm.ai/generated-images/65b8b346-e8fb-49b4-9737-96bb6fff3068/_result.png',
-  
-  // Sets
-  set1: 'https://image.qwenlm.ai/generated-images/8e749698-e423-4636-9a86-a298b6e072de/_result.png',
-  
-  // Chains
-  chain1: 'https://image.qwenlm.ai/generated-images/40009da1-5f3b-483e-93e5-332436911f14/_result.png',
-  
-  // General Gold/Jewellery
-  gold1: 'https://image.qwenlm.ai/generated-images/b857601d-490d-4971-b37c-7f05cc5836cc/_result.png',
-  gold2: 'https://image.qwenlm.ai/generated-images/355d4aa3-9861-4604-be9c-3475efc615e5/_result.png',
-  gold3: 'https://image.qwenlm.ai/generated-images/c1b95211-f127-4764-948b-aafa97cb7723/_result.png',
-  gold4: 'https://image.qwenlm.ai/generated-images/ebb7fd7d-9c81-4955-bfa2-b5c9d88d161d/_result.png',
-  gold5: 'https://image.qwenlm.ai/generated-images/65b8b346-e8fb-49b4-9737-96bb6fff3068/_result.png',
-  gold6: 'https://image.qwenlm.ai/generated-images/8e749698-e423-4636-9a86-a298b6e072de/_result.png',
-  gold7: 'https://image.qwenlm.ai/generated-images/332611c1-d3a8-4490-b58a-5e8b93d7291f/_result.png',
-  gold8: 'https://image.qwenlm.ai/generated-images/40009da1-5f3b-483e-93e5-332436911f14/_result.png',
+  necklace1: '/jewellery/necklace.jpg',
+  necklace2: '/jewellery/collection.jpg',
+  ring1: '/jewellery/ring.jpg',
+  bangle1: '/jewellery/bangles.jpg',
+  earring1: '/jewellery/jhumka.jpg',
+  coin1: '/jewellery/coins.jpg',
+  coin2: '/jewellery/bars.jpg',
+  bars: '/jewellery/bars.jpg',
+  set1: '/jewellery/collection.jpg',
+  chain1: '/jewellery/chain.jpg',
+  bridal: '/jewellery/mangalsutra.jpg',
+  hero: '/jewellery/collection.jpg',
+  heroAlt: '/jewellery/necklace.jpg',
+  mangalsutra: '/jewellery/mangalsutra.jpg',
+  anklet: '/jewellery/anklet.jpg',
+  nose: '/jewellery/nose.jpg',
+  gold1: '/jewellery/collection.jpg',
+  gold2: '/jewellery/ring.jpg',
+  gold3: '/jewellery/bangles.jpg',
+  gold4: '/jewellery/jhumka.jpg',
+  gold5: '/jewellery/coins.jpg',
+  gold6: '/jewellery/necklace.jpg',
+  gold7: '/jewellery/chain.jpg',
+  gold8: '/jewellery/bars.jpg',
 };
 
-// Design to image mapping
 export const designImages: Record<string, string> = {
   'Royal Necklace Set': goldImages.necklace1,
+  'Royal Necklace': goldImages.necklace1,
   'Antique Bangles Pair': goldImages.bangle1,
+  'Antique Bangles': goldImages.bangle1,
   'Diamond Cut Chain': goldImages.chain1,
   'Temple Jewelry Set': goldImages.set1,
+  'Temple Set': goldImages.set1,
   'Minimalist Ring': goldImages.ring1,
+  'Diamond Ring': goldImages.ring1,
   'Jhumka Earrings': goldImages.earring1,
   'Gold Coin 10g': goldImages.coin1,
-  'Bridal Choker': goldImages.necklace2,
-  'Anklet Pair': goldImages.bangle1,
-  'Mangalsutra': goldImages.chain1,
-  'Nose Ring': goldImages.earring1,
+  'Gold Coin': goldImages.coin1,
+  'Bridal Choker': goldImages.bridal,
+  'Anklet Pair': goldImages.anklet,
+  Mangalsutra: goldImages.mangalsutra,
+  'Nose Ring': goldImages.nose,
   'Gold Bar 50g': goldImages.coin2,
+  'Gold Bar': goldImages.coin2,
 };
 
 export function getGoldImage(designName: string): string {

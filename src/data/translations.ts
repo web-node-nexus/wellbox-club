@@ -2,7 +2,7 @@
 export const translations = {
   // Common
   common: {
-    joinNow: { en: 'Join Now ✨', hi: 'अभी जुड़ें ✨', kn: 'ಈಗ ಸೇರಿ ✨' },
+    joinNow: { en: 'Join Now', hi: 'अभी जुड़ें', kn: 'ಈಗ ಸೇರಿ' },
     signIn: { en: 'Sign In', hi: 'साइन इन', kn: 'ಸೈನ್ ಇನ್' },
     signOut: { en: 'Sign Out', hi: 'साइन आउट', kn: 'ಸೈನ್ ಔಟ್' },
     dashboard: { en: 'Dashboard', hi: 'डैशबोर्ड', kn: 'ಡ್ಯಾಶ್‌ಬೋರ್ಡ್' },
@@ -72,13 +72,13 @@ export const translations = {
 
   // Landing Page - Hero Section
   hero: {
-    tagline: { en: "India's #1 Digital Gold Platform", hi: 'भारत का #1 डिजिटल गोल्ड प्लेटफॉर्म', kn: 'ಭಾರತದ #1 ಡಿಜಿಟಲ್ ಚಿನ್ನದ ವೇದಿಕೆ' },
-    title1: { en: 'Digital Gold', hi: 'डिजिटल गोल्ड', kn: 'ಡಿಜಿಟಲ್ ಚಿನ್ನ' },
-    title2: { en: 'Showroom', hi: 'शोरूम', kn: 'ಶೋರೂಮ್' },
-    title3: { en: 'No Middlemen. Direct from Manufacturer.', hi: 'कोई बिचौलिया नहीं। सीधे निर्माता से।', kn: 'ಯಾವ ಮಧ್ಯವರ್ತಿಗಳಿಲ್ಲ. ನೇರವಾಗಿ ತಯಾರಕರಿಂದ.' },
-    subtitle: { en: 'Buy 22K & 24K Gold at', hi: '22K और 24K सोना खरीदें', kn: '22K ಮತ್ತು 24K ಚಿನ್ನವನ್ನು ಖರೀದಿಸಿ' },
-    subtitleHighlight: { en: 'Very Less Price!', hi: 'बहुत कम कीमत पर!', kn: 'ತುಂಬಾ ಕಡಿಮೆ ಬೆಲೆಯಲ್ಲಿ!' },
-    subtitle2: { en: 'BIS Hallmarked • 850+ Designs • Instant Delivery', hi: 'BIS हॉलमार्क्ड • 850+ डिज़ाइन • तुरंत डिलीवरी', kn: 'BIS ಹಾಲ್‌ಮಾರ್ಕ್ • 850+ ವಿನ್ಯಾಸಗಳು • ತಕ್ಷಣ ಡೆಲಿವರಿ' },
+    tagline: { en: 'Fine Gold Jewellery', hi: 'शुद्ध सोने के आभूषण', kn: 'ಶುದ್ಧ ಚಿನ್ನದ ಆಭರಣಗಳು' },
+    title1: { en: 'Handcrafted', hi: 'हस्तनिर्मित', kn: 'ಕೈಯಿಂದ ತಯಾರಿಸಿದ' },
+    title2: { en: 'Gold Jewellery', hi: 'सोने के आभूषण', kn: 'ಚಿನ್ನದ ಆಭರಣಗಳು' },
+    title3: { en: 'Certified 22K and 24K gold, sourced directly from the manufacturer.', hi: 'प्रमाणित 22K और 24K सोना, सीधे निर्माता से।', kn: 'ಪ್ರಮಾಣೀಕೃತ 22K ಮತ್ತು 24K ಚಿನ್ನ, ನೇರವಾಗಿ ತಯಾರಕರಿಂದ.' },
+    subtitle: { en: 'Buy 22K & 24K gold at', hi: '22K और 24K सोना खरीदें', kn: '22K ಮತ್ತು 24K ಚಿನ್ನವನ್ನು ಖರೀದಿಸಿ' },
+    subtitleHighlight: { en: 'manufacturer prices.', hi: 'निर्माता मूल्य पर।', kn: 'ತಯಾರಕರ ಬೆಲೆಯಲ್ಲಿ.' },
+    subtitle2: { en: 'BIS Hallmarked  ·  850+ Designs  ·  Insured Delivery', hi: 'BIS हॉलमार्क्ड · 850+ डिज़ाइन · बीमित डिलीवरी', kn: 'BIS ಹಾಲ್‌ಮಾರ್ಕ್ · 850+ ವಿನ್ಯಾಸಗಳು · ವಿಮೆ ಮಾಡಿದ ವಿತರಣೆ' },
     buyGoldNow: { en: 'Buy Gold Now', hi: 'अभी सोना खरीदें', kn: 'ಈಗ ಚಿನ್ನ ಖರೀದಿಸಿ' },
     exploreShowroom: { en: 'Explore Full Showroom', hi: 'पूरा शोरूम देखें', kn: 'ಪೂರ್ಣ ಶೋರೂಮ್ ಅನ್ವೇಷಿಸಿ' },
     stats: {
@@ -100,14 +100,15 @@ export const translations = {
       bis: { en: 'BIS Hallmarked', hi: 'BIS हॉलमार्क्ड', kn: 'BIS ಹಾಲ್‌ಮಾರ್ಕ್' },
       designs: { en: '850+ Designs', hi: '850+ डिज़ाइन', kn: '850+ ವಿನ್ಯಾಸಗಳು' },
       purity: { en: '22K & 24K Gold', hi: '22K और 24K गोल्ड', kn: '22K ಮತ್ತು 24K ಚಿನ್ನ' },
-      cheaper: { en: 'Very Less Price', hi: 'बहुत कम कीमत', kn: 'ತುಂಬಾ ಕಡಿಮೆ ಬೆಲೆ' },
+      cheaper: { en: 'Manufacturer Pricing', hi: 'निर्माता मूल्य', kn: 'ತಯಾರಕರ ಬೆಲೆ' },
       delivery: { en: 'Instant Delivery', hi: 'तुरंत डिलीवरी', kn: 'ತಕ್ಷಣ ಡೆಲಿವರಿ' },
     },
     viewDetails: { en: 'View Details', hi: 'विवरण देखें', kn: 'ವಿವರಗಳನ್ನು ನೋಡಿ' },
     buyNow: { en: 'Buy Now', hi: 'अभी खरीदें', kn: 'ಈಗ ಖರೀದಿಸಿ' },
     whatsappUs: { en: 'WhatsApp Us', hi: 'व्हाट्सएप करें', kn: 'ವಾಟ್ಸ್‌ಆ್ಯಪ್ ಮಾಡಿ' },
-    proTip: { en: 'Pro Tip:', hi: 'प्रो टिप:', kn: 'ಪ್ರೊ ಟಿಪ್:' },
-    proTipText: { en: 'Join as a member and earn 4% commission on every gold order you refer!', hi: 'सदस्य बनें और हर गोल्ड ऑर्डर पर 4% कमीशन कमाएं!', kn: 'ಸದಸ್ಯರಾಗಿ ಸೇರಿ ಮತ್ತು ನೀವು ಉಲ್ಲೇಖಿಸುವ ಪ್ರತಿ ಚಿನ್ನದ ಆರ್ಡರ್‌ನಲ್ಲಿ 4% ಕಮಿಷನ್ ಗಳಿಸಿ!' },
+    exploreShowroom: { en: 'Explore Full Showroom', hi: 'पूरा शोरूम देखें', kn: 'ಪೂರ್ಣ ಶೋರೂಮ್ ಅನ್ವೇಷಿಸಿ' },
+    proTip: { en: 'Note:', hi: 'नोट:', kn: 'ಸೂಚನೆ:' },
+    proTipText: { en: 'Members earn 4% commission on every referred gold order.', hi: 'सदस्य हर रेफर किए गए गोल्ड ऑर्डर पर 4% कमीशन कमाते हैं।', kn: 'ಸದಸ್ಯರು ಉಲ್ಲೇಖಿಸಿದ ಪ್ರತಿ ಚಿನ್ನದ ಆರ್ಡರ್‌ನಲ್ಲಿ 4% ಕಮಿಷನ್ ಗಳಿಸುತ್ತಾರೆ.' },
   },
 
   // Landing Page - How It Works Section
@@ -117,15 +118,15 @@ export const translations = {
     steps: {
       step1: {
         title: { en: 'Join & Contribute', hi: 'जुड़ें और योगदान करें', kn: 'ಸೇರಿ ಮತ್ತು ಕೊಡುಗೆ ನೀಡಿ' },
-        desc: { en: 'Sign up with a referral code, make your first monthly contribution starting from ₹1,000. Your gold savings begin!', hi: 'रेफरल कोड से साइन अप करें, ₹1,000 से अपनी पहली मासिक योगदान करें। आपकी सोने की बचत शुरू!', kn: 'ರೆಫರಲ್ ಕೋಡ್‌ನೊಂದಿಗೆ ಸೈನ್ ಅಪ್ ಮಾಡಿ, ₹1,000 ರಿಂದ ನಿಮ್ಮ ಮೊದಲ ಮಾಸಿಕ ಕೊಡುಗೆಯನ್ನು ನೀಡಿ. ನಿಮ್ಮ ಚಿನ್ನದ ಉಳಿತಾಯ ಪ್ರಾರಂಭವಾಗುತ್ತದೆ!' },
+        desc: { en: 'Sign up with a referral code and make your first monthly contribution from ₹1,000.', hi: 'रेफरल कोड से साइन अप करें और ₹1,000 से अपनी पहली मासिक योगदान करें।', kn: 'ರೆಫರಲ್ ಕೋಡ್‌ನೊಂದಿಗೆ ಸೈನ್ ಅಪ್ ಮಾಡಿ ಮತ್ತು ₹1,000 ರಿಂದ ನಿಮ್ಮ ಮೊದಲ ಮಾಸಿಕ ಕೊಡುಗೆಯನ್ನು ನೀಡಿ.' },
       },
       step2: {
         title: { en: 'Build Your Team', hi: 'अपनी टीम बनाएं', kn: 'ನಿಮ್ಮ ತಂಡವನ್ನು ನಿರ್ಮಿಸಿ' },
-        desc: { en: 'Share your unique referral code. Earn 10% on Level 1 and 5% on Level 2 contributions. Team grows, income grows!', hi: 'अपना अनूठा रेफरल कोड साझा करें। लेवल 1 पर 10% और लेवल 2 पर 5% कमाएं। टीम बढ़ती है, आय बढ़ती है!', kn: 'ನಿಮ್ಮ ಅನನ್ಯ ರೆಫರಲ್ ಕೋಡ್ ಅನ್ನು ಹಂಚಿಕೊಳ್ಳಿ. ಲೆವೆಲ್ 1 ರಲ್ಲಿ 10% ಮತ್ತು ಲೆವೆಲ್ 2 ಕೊಡುಗೆಗಳಲ್ಲಿ 5% ಗಳಿಸಿ. ತಂಡ ಬೆಳೆಯುತ್ತದೆ, ಆದಾಯ ಬೆಳೆಯುತ್ತದೆ!' },
+        desc: { en: 'Share your unique referral code. Earn 10% on Level 1 and 5% on Level 2 contributions.', hi: 'अपना अनूठा रेफरल कोड साझा करें। लेवल 1 पर 10% और लेवल 2 पर 5% कमाएं।', kn: 'ನಿಮ್ಮ ಅನನ್ಯ ರೆಫರಲ್ ಕೋಡ್ ಅನ್ನು ಹಂಚಿಕೊಳ್ಳಿ. ಲೆವೆಲ್ 1 ರಲ್ಲಿ 10% ಮತ್ತು ಲೆವೆಲ್ 2 ಕೊಡುಗೆಗಳಲ್ಲಿ 5% ಗಳಿಸಿ.' },
       },
       step3: {
         title: { en: 'Earn & Own Gold', hi: 'कमाएं और सोना अपना बनाएं', kn: 'ಗಳಿಸಿ ಮತ್ತು ಚಿನ್ನವನ್ನು ಹೊಂದಿ' },
-        desc: { en: 'Withdraw commissions anytime. After 12 months, convert contributions to gold or withdraw. Access showroom at factory prices!', hi: 'कभी भी कमीशन निकालें। 12 महीने बाद, योगदान को सोने में बदलें या निकालें। फैक्टरी कीमतों पर शोरूम तक पहुंच!', kn: 'ಯಾವುದೇ ಸಮಯದಲ್ಲಿ ಕಮಿಷನ್‌ಗಳನ್ನು ಹಿಂಪಡೆಯಿರಿ. 12 ತಿಂಗಳ ನಂತರ, ಕೊಡುಗೆಗಳನ್ನು ಚಿನ್ನಕ್ಕೆ ಪರಿವರ್ತಿಸಿ ಅಥವಾ ಹಿಂಪಡೆಯಿರಿ. ಫ್ಯಾಕ್ಟರಿ ಬೆಲೆಗಳಲ್ಲಿ ಶೋರೂಮ್ ಅನ್ನು ಪ್ರವೇಶಿಸಿ!' },
+        desc: { en: 'Withdraw commissions anytime. After 12 months, convert contributions to gold or withdraw, and access the showroom at factory prices.', hi: 'कभी भी कमीशन निकालें। 12 महीने बाद योगदान को सोने में बदलें या निकालें, और फैक्टरी कीमतों पर शोरूम तक पहुंचें।', kn: 'ಯಾವುದೇ ಸಮಯದಲ್ಲಿ ಕಮಿಷನ್‌ಗಳನ್ನು ಹಿಂಪಡೆಯಿರಿ. 12 ತಿಂಗಳ ನಂತರ ಕೊಡುಗೆಗಳನ್ನು ಚಿನ್ನಕ್ಕೆ ಪರಿವರ್ತಿಸಿ ಅಥವಾ ಹಿಂಪಡೆಯಿರಿ, ಮತ್ತು ಫ್ಯಾಕ್ಟರಿ ಬೆಲೆಗಳಲ್ಲಿ ಶೋರೂಮ್ ಪ್ರವೇಶಿಸಿ.' },
       },
     },
   },
@@ -133,7 +134,7 @@ export const translations = {
   // Landing Page - Income Plan Section
   incomePlan: {
     title: { en: 'Income Plan', hi: 'आय योजना', kn: 'ಆದಾಯ ಯೋಜನೆ' },
-    subtitle: { en: '4 ways to earn - the more you build, the more you make!', hi: 'कमाने के 4 तरीके - जितना ज्यादा बनाएंगे, उतना ज्यादा कमाएंगे!', kn: 'ಗಳಿಸಲು 4 ಮಾರ್ಗಗಳು - ನೀವು ಹೆಚ್ಚು ನಿರ್ಮಿಸುತ್ತೀರಿ, ಹೆಚ್ಚು ಗಳಿಸುತ್ತೀರಿ!' },
+    subtitle: { en: 'Four ways to earn as your team and gold orders grow.', hi: 'टीम और गोल्ड ऑर्डर बढ़ने पर कमाने के चार तरीके।', kn: 'ನಿಮ್ಮ ತಂಡ ಮತ್ತು ಚಿನ್ನದ ಆರ್ಡರ್‌ಗಳು ಬೆಳೆದಂತೆ ಗಳಿಸಲು ನಾಲ್ಕು ಮಾರ್ಗಗಳು.' },
     commissions: {
       level1: { en: 'Level 1', hi: 'लेवल 1', kn: 'ಲೆವೆಲ್ 1' },
       level1Desc: { en: 'Direct referral contribution', hi: 'प्रत्यक्ष रेफरल योगदान', kn: 'ನೇರ ರೆಫರಲ್ ಕೊಡುಗೆ' },
@@ -176,11 +177,11 @@ export const translations = {
       },
       step4: {
         title: { en: 'Access Gold Showroom', hi: 'गोल्ड शोरूम तक पहुंचें' },
-        desc: { en: 'Browse 850+ gold designs at manufacturer prices. Express interest, get a call, and purchase BIS hallmarked gold. Plus earn 4% commission on referred orders!', hi: 'निर्माता कीमतों पर 850+ सोने के डिजाइन ब्राउज़ करें। रुचि व्यक्त करें, कॉल प्राप्त करें, और BIS हॉलमार्क्ड सोना खरीदें। साथ ही रेफर किए गए ऑर्डर पर 4% कमीशन कमाएं!' },
+        desc: { en: 'Browse 850+ gold designs at manufacturer prices. Express interest, get a call, and purchase BIS hallmarked gold. Members also earn 4% commission on referred orders.', hi: 'निर्माता कीमतों पर 850+ सोने के डिजाइन ब्राउज़ करें। रुचि व्यक्त करें, कॉल प्राप्त करें, और BIS हॉलमार्क्ड सोना खरीदें। सदस्य रेफर किए गए ऑर्डर पर 4% कमीशन भी कमाते हैं।' },
       },
       step5: {
         title: { en: 'Withdraw or Convert', hi: 'निकालें या परिवर्तित करें' },
-        desc: { en: 'Withdraw commissions anytime. After 12 months, unlock your contribution — withdraw to bank OR convert to gold purchase. Complete flexibility!', hi: 'कभी भी कमीशन निकालें। 12 महीने बाद, अपना योगदान अनलॉक करें — बैंक में निकालें या सोने की खरीद में परिवर्तित करें। पूरी लचीलापन!' },
+        desc: { en: 'Withdraw commissions anytime. After 12 months, unlock your contribution — withdraw to bank or convert to gold purchase.', hi: 'कभी भी कमीशन निकालें। 12 महीने बाद अपना योगदान अनलॉक करें — बैंक में निकालें या सोने की खरीद में परिवर्तित करें।' },
       },
     },
   },
@@ -190,12 +191,12 @@ export const translations = {
     hero: {
       title1: { en: 'Income', hi: 'आय' },
       title2: { en: 'Plan', hi: 'योजना' },
-      subtitle: { en: '4 powerful ways to earn. Build your team, grow your income, achieve financial freedom!', hi: 'कमाने के 4 शक्तिशाली तरीके। अपनी टीम बनाएं, अपनी आय बढ़ाएं, वित्तीय स्वतंत्रता प्राप्त करें!' },
+      subtitle: { en: 'Commission on referrals, leader income, and gold orders — explained with examples.', hi: 'रेफरल, लीडर आय और गोल्ड ऑर्डर पर कमीशन — उदाहरणों के साथ।' },
     },
     commissions: {
       level1: {
         title: { en: 'Level 1 Commission', hi: 'लेवल 1 कमीशन' },
-        desc: { en: 'Earn 10% of every direct referral\'s monthly contribution. If your referral contributes ₹3,000, you earn ₹300 instantly!', hi: 'हर प्रत्यक्ष रेफरल के मासिक योगदान का 10% कमाएं। यदि आपका रेफरल ₹3,000 का योगदान करता है, तो आप तुरंत ₹300 कमाते हैं!' },
+        desc: { en: 'Earn 10% of every direct referral\'s monthly contribution. If your referral contributes ₹3,000, you earn ₹300.', hi: 'हर प्रत्यक्ष रेफरल के मासिक योगदान का 10% कमाएं। यदि आपका रेफरल ₹3,000 का योगदान करता है, तो आप ₹300 कमाते हैं।' },
         example: { en: '20 direct refs × ₹3,000 × 10% = ₹6,000/month', hi: '20 प्रत्यक्ष रेफरल × ₹3,000 × 10% = ₹6,000/माह' },
         benefit1: { en: 'Instant credit', hi: 'तत्काल क्रेडिट' },
         benefit2: { en: 'No cap on earnings', hi: 'कमाई पर कोई सीमा नहीं' },
@@ -203,7 +204,7 @@ export const translations = {
       },
       level2: {
         title: { en: 'Level 2 Commission', hi: 'लेवल 2 कमीशन' },
-        desc: { en: 'Earn 5% on contributions made by people your referrals bring in. Multi-level earning with no limits!', hi: 'आपके रेफरल द्वारा लाए गए लोगों के योगदान पर 5% कमाएं। कोई सीमा नहीं के साथ बहु-स्तरीय कमाई!' },
+        desc: { en: 'Earn 5% on contributions made by people your referrals bring in.', hi: 'आपके रेफरल द्वारा लाए गए लोगों के योगदान पर 5% कमाएं।' },
         example: { en: '10 L2 members × ₹3,000 × 5% = ₹1,500/month', hi: '10 L2 सदस्य × ₹3,000 × 5% = ₹1,500/माह' },
         benefit1: { en: 'Passive income', hi: 'निष्क्रिय आय' },
         benefit2: { en: 'Network effect', hi: 'नेटवर्क प्रभाव' },
@@ -211,7 +212,7 @@ export const translations = {
       },
       leader: {
         title: { en: 'Leader Income', hi: 'लीडर आय' },
-        desc: { en: 'Once you reach 100 team members, earn 5% monthly on your entire team\'s total contribution. Credited on 3rd of every month!', hi: 'एक बार जब आप 100 टीम सदस्यों तक पहुंच जाते हैं, तो अपनी पूरी टीम के कुल योगदान पर 5% मासिक कमाएं। हर महीने की 3 तारीख को जमा!' },
+        desc: { en: 'Once you reach 100 team members, earn 5% monthly on your team\'s total contribution. Credited on the 3rd of every month.', hi: '100 टीम सदस्यों के बाद अपनी टीम के कुल योगदान पर 5% मासिक कमाएं। हर महीने की 3 तारीख को जमा।' },
         example: { en: '100 members × ₹3,000 × 5% = ₹15,000/month', hi: '100 सदस्य × ₹3,000 × 5% = ₹15,000/माह' },
         benefit1: { en: 'Monthly payout', hi: 'मासिक भुगतान' },
         benefit2: { en: 'Auto-qualification', hi: 'स्वचालित योग्यता' },
@@ -219,7 +220,7 @@ export const translations = {
       },
       goldBonus: {
         title: { en: 'Gold Order Bonus', hi: 'गोल्ड ऑर्डर बोनस' },
-        desc: { en: 'When your team member purchases gold from showroom, earn 4% of order value. High-value orders = high commissions!', hi: 'जब आपका टीम सदस्य शोरूम से सोना खरीदता है, तो ऑर्डर मूल्य का 4% कमाएं। उच्च मूल्य वाले ऑर्डर = उच्च कमीशन!' },
+        desc: { en: 'When a team member purchases gold from the showroom, earn 4% of the order value.', hi: 'जब आपका टीम सदस्य शोरूम से सोना खरीदता है, तो ऑर्डर मूल्य का 4% कमाएं।' },
         example: { en: '10 gold orders × ₹50,000 × 4% = ₹20,000', hi: '10 गोल्ड ऑर्डर × ₹50,000 × 4% = ₹20,000' },
         benefit1: { en: 'High-value orders', hi: 'उच्च मूल्य वाले ऑर्डर' },
         benefit2: { en: 'Instant credit', hi: 'तत्काल क्रेडिट' },
@@ -233,7 +234,7 @@ export const translations = {
     hero: {
       title1: { en: 'Leader', hi: 'लीडर' },
       title2: { en: 'Program', hi: 'प्रोग्राम' },
-      subtitle: { en: 'Build a team of 100+ members and unlock premium Leader benefits. Monthly payouts, exclusive perks, and recognition await!', hi: '100+ सदस्यों की टीम बनाएं और प्रीमियम लीडर लाभ अनलॉक करें। मासिक भुगतान, विशेष लाभ और मान्यता आपका इंतजार कर रहे हैं!' },
+      subtitle: { en: 'Build a team of 100+ members to unlock monthly leader payouts and additional benefits.', hi: '100+ सदस्यों की टीम बनाकर मासिक लीडर भुगतान और अतिरिक्त लाभ अनलॉक करें।' },
     },
     whatMakes: {
       title1: { en: 'What Makes a', hi: 'क्या बनाता है एक' },
@@ -310,7 +311,7 @@ export const translations = {
   // Landing Page - Testimonials Section
   testimonials: {
     title: { en: 'Success Stories', hi: 'सफलता की कहानियां', kn: 'ಯಶಸ್ಸಿನ ಕಥೆಗಳು' },
-    subtitle: { en: 'Real members, real earnings, real gold!', hi: 'असली सदस्य, असली कमाई, असली सोना!', kn: 'ನಿಜವಾದ ಸದಸ್ಯರು, ನಿಜವಾದ ಗಳಿಕೆ, ನಿಜವಾದ ಚಿನ್ನ!' },
+    subtitle: { en: 'Members on savings, referrals, and gold ownership.', hi: 'बचत, रेफरल और सोने के स्वामित्व पर सदस्यों की बातें।', kn: 'ಉಳಿತಾಯ, ರೆಫರಲ್ ಮತ್ತು ಚಿನ್ನದ ಮಾಲೀಕತ್ವದ ಬಗ್ಗೆ ಸದಸ್ಯರ ಅನುಭವ.' },
   },
 
   // Landing Page - Leader Program Section
@@ -318,12 +319,12 @@ export const translations = {
     title: { en: 'Leader Program', hi: 'लीडर प्रोग्राम', kn: 'ನಾಯಕ ಕಾರ್ಯಕ್ರಮ' },
     heading1: { en: 'Become a', hi: 'बनें एक', kn: 'ಒಬ್ಬರಾಗಿ' },
     heading2: { en: 'Leader', hi: 'लीडर', kn: 'ನಾಯಕ' },
-    subtitle: { en: 'Build your team, unlock premium benefits, and earn monthly leader payouts!', hi: 'अपनी टीम बनाएं, प्रीमियम लाभ अनलॉक करें, और मासिक लीडर भुगतान कमाएं!', kn: 'ನಿಮ್ಮ ತಂಡವನ್ನು ನಿರ್ಮಿಸಿ, ಪ್ರೀಮಿಯಂ ಪ್ರಯೋಜನಗಳನ್ನು ಅನ್‌ಲಾಕ್ ಮಾಡಿ, ಮತ್ತು ಮಾಸಿಕ ನಾಯಕ ಪಾವತಿಗಳನ್ನು ಗಳಿಸಿ!' },
+    subtitle: { en: 'Build your team, unlock leader benefits, and earn monthly payouts.', hi: 'अपनी टीम बनाएं, लीडर लाभ अनलॉक करें, और मासिक भुगतान कमाएं।', kn: 'ನಿಮ್ಮ ತಂಡವನ್ನು ನಿರ್ಮಿಸಿ, ನಾಯಕ ಪ್ರಯೋಜನಗಳನ್ನು ಅನ್‌ಲಾಕ್ ಮಾಡಿ, ಮತ್ತು ಮಾಸಿಕ ಪಾವತಿಗಳನ್ನು ಗಳಿಸಿ.' },
     steps: {
       step1: {
         badge: { en: 'START HERE', hi: 'यहां से शुरू करें', kn: 'ಇಲ್ಲಿಂದ ಪ್ರಾರಂಭಿಸಿ' },
         title: { en: 'Join as Member', hi: 'सदस्य के रूप में जुड़ें', kn: 'ಸದಸ್ಯರಾಗಿ ಸೇರಿ' },
-        desc: { en: 'Register with your mobile number. Get your unique referral code. Start building your team!', hi: 'अपने मोबाइल नंबर से रजिस्टर करें। अपना अनूठा रेफरल कोड प्राप्त करें। अपनी टीम बनाना शुरू करें!', kn: 'ನಿಮ್ಮ ಮೊಬೈಲ್ ಸಂಖ್ಯೆಯೊಂದಿಗೆ ನೋಂದಣಿ ಮಾಡಿ. ನಿಮ್ಮ ಅನನ್ಯ ರೆಫರಲ್ ಕೋಡ್ ಪಡೆಯಿರಿ. ನಿಮ್ಮ ತಂಡವನ್ನು ನಿರ್ಮಿಸಲು ಪ್ರಾರಂಭಿಸಿ!' },
+        desc: { en: 'Register with your mobile number. Get your unique referral code. Start building your team.', hi: 'अपने मोबाइल नंबर से रजिस्टर करें। अपना अनूठा रेफरल कोड प्राप्त करें। अपनी टीम बनाना शुरू करें।', kn: 'ನಿಮ್ಮ ಮೊಬೈಲ್ ಸಂಖ್ಯೆಯೊಂದಿಗೆ ನೋಂದಣಿ ಮಾಡಿ. ನಿಮ್ಮ ಅನನ್ಯ ರೆಫರಲ್ ಕೋಡ್ ಪಡೆಯಿರಿ. ನಿಮ್ಮ ತಂಡವನ್ನು ನಿರ್ಮಿಸಲು ಪ್ರಾರಂಭಿಸಿ.' },
         benefits: {
           noFee: { en: 'No joining fee', hi: 'कोई जुड़ाई शुल्क नहीं', kn: 'ಯಾವ ಸೇರ್ಪಡೆ ಶುಲ್ಕ ಇಲ್ಲ' },
           instantCode: { en: 'Instant referral code', hi: 'तत्काल रेफरल कोड', kn: 'ತಕ್ಷಣ ರೆಫರಲ್ ಕೋಡ್' },
@@ -344,7 +345,7 @@ export const translations = {
         title: { en: 'Earn Leader Income', hi: 'लीडर आय कमाएं', kn: 'ನಾಯಕ ಆದಾಯ ಗಳಿಸಿ' },
         desc: { en: 'Once you\'re a Leader with', hi: 'एक बार जब आप लीडर बन जाते हैं', kn: 'ನೀವು ನಾಯಕರಾದ ನಂತರ' },
         descHighlight: { en: '10+ direct members', hi: '10+ प्रत्यक्ष सदस्य', kn: '10+ ನೇರ ಸದಸ್ಯರು' },
-        desc2: { en: ', you start earning 5% monthly payout on your team\'s total income!', hi: ', तो आप अपनी टीम की कुल आय पर 5% मासिक भुगतान कमाना शुरू करते हैं!', kn: ', ನಿಮ್ಮ ತಂಡದ ಒಟ್ಟು ಆದಾಯದ ಮೇಲೆ 5% ಮಾಸಿಕ ಪಾವತಿಯನ್ನು ಗಳಿಸಲು ಪ್ರಾರಂಭಿಸುತ್ತೀರಿ!' },
+        desc2: { en: ', you start earning 5% monthly payout on your team\'s total income.', hi: ', तो आप अपनी टीम की कुल आय पर 5% मासिक भुगतान कमाना शुरू करते हैं।', kn: ', ನಿಮ್ಮ ತಂಡದ ಒಟ್ಟು ಆದಾಯದ ಮೇಲೆ 5% ಮಾಸಿಕ ಪಾವತಿಯನ್ನು ಗಳಿಸಲು ಪ್ರಾರಂಭಿಸುತ್ತೀರಿ.' },
         benefits: {
           monthlyPayout: { en: '5% monthly team income', hi: '5% मासिक टीम आय', kn: '5% ಮಾಸಿಕ ತಂಡದ ಆದಾಯ' },
           credited3rd: { en: 'Credited on 3rd of every month', hi: 'हर महीने की 3 तारीख को जमा', kn: 'ಪ್ರತಿ ತಿಂಗಳ 3 ರಂದು ಜಮಾ' },
@@ -365,7 +366,7 @@ export const translations = {
         title: { en: '10 Direct Members for Income', hi: 'आय के लिए 10 प्रत्यक्ष सदस्य', kn: 'ಆದಾಯಕ್ಕೆ 10 ನೇರ ಸದಸ್ಯರು' },
         desc: { en: 'Leader income starts only when you have', hi: 'लीडर आय तभी शुरू होती है जब आपके पास हो', kn: 'ನಾಯಕ ಆದಾಯವು ನೀವು ಹೊಂದಿದ್ದಾಗ ಮಾತ್ರ ಪ್ರಾರಂಭವಾಗುತ್ತದೆ' },
         descHighlight: { en: '10+ direct members', hi: '10+ प्रत्यक्ष सदस्य', kn: '10+ ನೇರ ಸದಸ್ಯರು' },
-        desc2: { en: 'under you. Build your direct team first!', hi: 'आपके अधीन। पहले अपनी प्रत्यक्ष टीम बनाएं!', kn: 'ನಿಮ್ಮ ಕೆಳಗೆ. ಮೊದಲು ನಿಮ್ಮ ನೇರ ತಂಡವನ್ನು ನಿರ್ಮಿಸಿ!' },
+        desc2: { en: 'under you. Build your direct team first.', hi: 'आपके अधीन। पहले अपनी प्रत्यक्ष टीम बनाएं।', kn: 'ನಿಮ್ಮ ಕೆಳಗೆ. ಮೊದಲು ನಿಮ್ಮ ನೇರ ತಂಡವನ್ನು ನಿರ್ಮಿಸಿ.' },
       },
       rule3: {
         title: { en: 'Monthly Payout on 3rd', hi: '3 तारीख को मासिक भुगतान', kn: '3 ರಂದು ಮಾಸಿಕ ಪಾವತಿ' },
@@ -377,7 +378,7 @@ export const translations = {
         title: { en: 'Admin Managed', hi: 'एडमिन प्रबंधित', kn: 'ನಿರ್ವಾಹಕ ನಿರ್ವಹಿಸಿದ' },
         desc: { en: 'All leader promotions and payouts are managed by', hi: 'सभी लीडर पदोन्नति और भुगतान प्रबंधित किए जाते हैं', kn: 'ಎಲ್ಲಾ ನಾಯಕ ಪದೋನ್ನತಿ ಮತ್ತು ಪಾವತಿಗಳನ್ನು ನಿರ್ವಹಿಸಲಾಗುತ್ತದೆ' },
         descHighlight: { en: 'Admin Panel', hi: 'एडमिन पैनल', kn: 'ನಿರ್ವಾಹಕ ಪ್ಯಾನಲ್' },
-        desc2: { en: '. Transparent and secure system!', hi: '। पारदर्शी और सुरक्षित प्रणाली!', kn: '. ಪಾರದರ್ಶಕ ಮತ್ತು ಸುರಕ್ಷಿತ ವ್ಯವಸ್ಥೆ!' },
+        desc2: { en: '. Transparent and secure system.', hi: '। पारदर्शी और सुरक्षित प्रणाली।', kn: '. ಪಾರದರ್ಶಕ ಮತ್ತು ಸುರಕ್ಷಿತ ವ್ಯವಸ್ಥೆ.' },
       },
     },
     journey: {
@@ -390,8 +391,8 @@ export const translations = {
       leader: { en: '👑 LEADER', hi: '👑 लीडर', kn: '👑 ನಾಯಕ' },
     },
     cta: {
-      text: { en: 'Start Your Leader Journey Now', hi: 'अपनी लीडर यात्रा अभी शुरू करें', kn: 'ನಿಮ್ಮ ನಾಯಕ ಪ್ರಯಾಣವನ್ನು ಈಗ ಪ್ರಾರಂಭಿಸಿ' },
-      subtitle: { en: 'Join today and start building your team to become a Leader!', hi: 'आज जुड़ें और लीडर बनने के लिए अपनी टीम बनाना शुरू करें!', kn: 'ಇಂದು ಸೇರಿ ಮತ್ತು ನಾಯಕರಾಗಲು ನಿಮ್ಮ ತಂಡವನ್ನು ನಿರ್ಮಿಸಲು ಪ್ರಾರಂಭಿಸಿ!' },
+      text: { en: 'Apply as Leader', hi: 'लीडर के रूप में आवेदन करें', kn: 'ನಾಯಕರಾಗಿ ಅರ್ಜಿ ಸಲ್ಲಿಸಿ' },
+      subtitle: { en: 'Join today and start building your team.', hi: 'आज जुड़ें और अपनी टीम बनाना शुरू करें।', kn: 'ಇಂದು ಸೇರಿ ಮತ್ತು ನಿಮ್ಮ ತಂಡವನ್ನು ನಿರ್ಮಿಸಲು ಪ್ರಾರಂಭಿಸಿ.' },
     },
   },
 
@@ -399,8 +400,8 @@ export const translations = {
   finalCTA: {
     title1: { en: 'Ready to Start Your', hi: 'अपनी शुरू करने के लिए तैयार हैं', kn: 'ನಿಮ್ಮ ಪ್ರಾರಂಭಿಸಲು ಸಿದ್ಧರಾಗಿದ್ದೀರಾ' },
     title2: { en: 'Gold Journey?', hi: 'सोने की यात्रा?', kn: 'ಚಿನ್ನದ ಪ್ರಯಾಣ?' },
-    subtitle: { en: 'Join 12,000+ members already building wealth. Ab der kis baat ki? 🚀', hi: 'पहले से संपत्ति बना रहे 12,000+ सदस्यों से जुड़ें। अब देर किस बात की? 🚀', kn: 'ಈಗಾಗಲೇ ಸಂಪತ್ತು ನಿರ್ಮಿಸುತ್ತಿರುವ 12,000+ ಸದಸ್ಯರನ್ನು ಸೇರಿ. ಇನ್ನೇಕೆ ತಡ? 🚀' },
-    joinFree: { en: "Join Now - It's Free ✨", hi: 'अभी जुड़ें - यह मुफ़्त है ✨', kn: 'ಈಗ ಸೇರಿ - ಇದು ಉಚಿತ ✨' },
+    subtitle: { en: 'Join 12,000+ members already building wealth.', hi: 'पहले से संपत्ति बना रहे 12,000+ सदस्यों से जुड़ें।', kn: 'ಈಗಾಗಲೇ ಸಂಪತ್ತು ನಿರ್ಮಿಸುತ್ತಿರುವ 12,000+ ಸದಸ್ಯರನ್ನು ಸೇರಿ.' },
+    joinFree: { en: 'Join Now', hi: 'अभी जुड़ें', kn: 'ಈಗ ಸೇರಿ' },
   },
 
   // Landing Page
@@ -455,7 +456,7 @@ export const translations = {
     realMembers: { en: 'Real members, real earnings, real gold!', hi: 'असली सदस्य, असली कमाई, असली सोना!', kn: 'ನಿಜವಾದ ಸದಸ್ಯರು, ನಿಜವಾದ ಗಳಿಕೆ, ನಿಜವಾದ ಚಿನ್ನ!' },
     readyToStart: { en: 'Ready to Start Your Gold Journey?', hi: 'अपनी गोल्ड यात्रा शुरू करने के लिए तैयार हैं?', kn: 'ನಿಮ್ಮ ಚಿನ್ನದ ಪ್ರಯಾಣವನ್ನು ಪ್ರಾರಂಭಿಸಲು ಸಿದ್ಧರಾಗಿದ್ದೀರಾ?' },
     joinThousands: { en: 'Join 12,000+ members already building wealth.', hi: 'पहले से संपत्ति बना रहे 12,000+ सदस्यों से जुड़ें।', kn: 'ಈಗಾಗಲೇ ಸಂಪತ್ತು ನಿರ್ಮಿಸುತ್ತಿರುವ 12,000+ ಸದಸ್ಯರನ್ನು ಸೇರಿ.' },
-    joinFree: { en: "Join Now - It's Free ✨", hi: 'अभी जुड़ें - यह मुफ़्त है ✨', kn: 'ಈಗ ಸೇರಿ - ಇದು ಉಚಿತ ✨' },
+    joinFree: { en: 'Join Now', hi: 'अभी जुड़ें', kn: 'ಈಗ ಸೇರಿ' },
   },
 
   // Login

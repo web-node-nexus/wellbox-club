@@ -10,6 +10,7 @@ import { getMembershipByMobileAsync } from '../services/userStore';
 import { BUSINESS_RULES } from '../data/businessRules';
 import { clearPendingPayment, savePendingPayment } from '../services/paymentPending';
 import PaymentModal from '../components/PaymentModal';
+import BrandLogo from '../components/BrandLogo';
 import {
   otpInputProps,
   readOtpFromClipboard,
@@ -176,7 +177,17 @@ export default function Register() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-amber-50 via-white to-amber-50 flex items-center justify-center p-4 pt-28 sm:pt-32">
+    <div className="min-h-screen bg-[#FFF8EE] grid lg:grid-cols-2">
+      <div className="relative hidden lg:block min-h-screen">
+        <img src="/jewellery/collection.jpg" alt="Gold jewellery collection" className="jb-jewel absolute inset-0 h-full w-full object-cover" />
+        <span className="jb-sparkle" aria-hidden />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#16110A]/88 via-[#16110A]/28 to-[#FFF4C8]/10" />
+        <div className="absolute bottom-12 left-12 right-12 text-[#FFF8EE]">
+          <p className="jb-kicker mb-3 text-[#F0C75E]">Join the club</p>
+          <p className="font-[var(--font-heading)] text-5xl leading-tight">Begin with certified gold.</p>
+        </div>
+      </div>
+      <div className="flex items-center justify-center p-4 pt-36 sm:pt-40 pb-12">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -184,46 +195,44 @@ export default function Register() {
       >
         <div className="text-center mb-8">
           <Link to="/" className="inline-flex items-center justify-center gap-3 mb-6 relative z-0">
-            <div className="w-12 h-12 bg-gradient-to-br from-yellow-400 to-amber-600 rounded-xl flex items-center justify-center shadow-lg shrink-0">
-              <Crown className="w-7 h-7 text-white" />
-            </div>
+            <BrandLogo size={58} className="drop-shadow-[0_0_14px_rgba(240,199,94,0.5)]" />
           </Link>
-          <h1 className="text-2xl font-bold text-gray-900">Join Jewellbox Club</h1>
-          <p className="text-gray-500 mt-1">Register with OTP — no password needed</p>
+          <h1 className="text-3xl font-[var(--font-heading)] text-[#1C1917]">Join Jewellbox Club</h1>
+          <p className="text-[#6B645C] mt-1">Register with OTP. No password needed.</p>
           
           {/* Progress Indicator */}
           <div className="flex items-center justify-center gap-2 mt-4">
             <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold ${
-              step === 'details' ? 'bg-amber-500 text-white' : 'bg-green-500 text-white'
+              step === 'details' ? 'bg-[#1C1917] text-white' : 'bg-[#C9A227] text-white'
             }`}>
               {step === 'details' ? '1' : <CheckCircle className="w-5 h-5" />}
             </div>
-            <div className="w-8 h-1 bg-gray-200 rounded">
+            <div className="w-8 h-1 bg-[#E8D5A3]">
               <div className={`h-full rounded transition-all ${
-                step === 'otp' || step === 'payment' || step === 'success' ? 'bg-green-500 w-full' : 'w-0'
+                step === 'otp' || step === 'payment' || step === 'success' ? 'bg-[#C9A227] w-full' : 'w-0'
               }`} />
             </div>
             <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold ${
-              step === 'otp' ? 'bg-amber-500 text-white' : step === 'payment' || step === 'success' ? 'bg-green-500 text-white' : 'bg-gray-200 text-gray-500'
+              step === 'otp' ? 'bg-[#1C1917] text-white' : step === 'payment' || step === 'success' ? 'bg-[#C9A227] text-white' : 'bg-[#E8D5A3] text-[#6B645C]'
             }`}>
               {step === 'otp' ? '2' : step === 'payment' || step === 'success' ? <CheckCircle className="w-5 h-5" /> : '2'}
             </div>
-            <div className="w-8 h-1 bg-gray-200 rounded">
+            <div className="w-8 h-1 bg-[#E8D5A3]">
               <div className={`h-full rounded transition-all ${
-                step === 'payment' || step === 'success' ? 'bg-green-500 w-full' : 'w-0'
+                step === 'payment' || step === 'success' ? 'bg-[#C9A227] w-full' : 'w-0'
               }`} />
             </div>
             <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold ${
-              step === 'payment' ? 'bg-amber-500 text-white' : step === 'success' ? 'bg-green-500 text-white' : 'bg-gray-200 text-gray-500'
+              step === 'payment' ? 'bg-[#1C1917] text-white' : step === 'success' ? 'bg-[#C9A227] text-white' : 'bg-[#E8D5A3] text-[#6B645C]'
             }`}>
               {step === 'payment' ? '3' : step === 'success' ? <CheckCircle className="w-5 h-5" /> : '3'}
             </div>
           </div>
         </div>
 
-        <div className="bg-white rounded-2xl shadow-xl border border-gray-100 p-8">
+        <div className="bg-[#FFFFFF] border border-[#E8D5A3] p-8">
           {error && (
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mb-4 p-3 bg-red-50 border border-red-200 rounded-xl flex items-start gap-2">
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mb-4 p-3 bg-red-50 border border-red-200 flex items-start gap-2">
               <AlertCircle className="w-5 h-5 text-red-500 flex-shrink-0 mt-0.5" />
               <p className="text-sm text-red-600">{error}</p>
             </motion.div>
@@ -240,65 +249,65 @@ export default function Register() {
                 className="space-y-4"
               >
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1.5">Full Name</label>
+                  <label className="block text-sm font-medium text-[#1C1917] mb-1.5">Full Name</label>
                   <div className="relative">
-                    <User className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+                    <User className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-[#8A837A]" />
                     <input
                       type="text"
                       value={formData.name}
                       onChange={e => setFormData({ ...formData, name: e.target.value })}
                       placeholder="Enter your full name"
-                      className="w-full pl-10 pr-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition-all"
+                      className="w-full pl-10 pr-4 py-3 border border-[#E8D5A3] bg-white text-[#1C1917] focus:border-[#C9A227]"
                       required
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1.5">Mobile Number</label>
+                  <label className="block text-sm font-medium text-[#1C1917] mb-1.5">Mobile Number</label>
                   <div className="relative">
-                    <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
-                    <span className="absolute left-10 top-1/2 -translate-y-1/2 text-sm text-gray-500">+91</span>
+                    <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-[#8A837A]" />
+                    <span className="absolute left-10 top-1/2 -translate-y-1/2 text-sm text-[#6B645C]">+91</span>
                     <input
                       type="tel"
                       value={formData.mobile}
                       onChange={e => setFormData({ ...formData, mobile: e.target.value.replace(/\D/g, '').slice(0, 10) })}
                       placeholder="9876543210"
-                      className="w-full pl-20 pr-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition-all"
+                      className="w-full pl-20 pr-4 py-3 border border-[#E8D5A3] bg-white text-[#1C1917] focus:border-[#C9A227]"
                       required
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1.5">Referral Code (Optional)</label>
+                  <label className="block text-sm font-medium text-[#1C1917] mb-1.5">Referral Code (Optional)</label>
                   <div className="relative">
-                    <Tag className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+                    <Tag className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-[#8A837A]" />
                     <input
                       type="text"
                       value={formData.referralCode}
                       onChange={e => setFormData({ ...formData, referralCode: e.target.value.toUpperCase() })}
                       placeholder="Enter referral code"
-                      className="w-full pl-10 pr-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition-all uppercase"
+                      className="w-full pl-10 pr-4 py-3 border border-[#E8D5A3] bg-white text-[#1C1917] focus:border-[#C9A227] uppercase"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1.5">First Investment Amount (₹) *</label>
+                  <label className="block text-sm font-medium text-[#1C1917] mb-1.5">First Investment Amount (₹) *</label>
                   <div className="relative">
-                    <CreditCard className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+                    <CreditCard className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-[#8A837A]" />
                     <input
                       type="number"
                       value={formData.investmentAmount}
                       onChange={e => setFormData({ ...formData, investmentAmount: e.target.value })}
                       placeholder={`Minimum ₹${BUSINESS_RULES.minJoinInvestment}`}
                       min={BUSINESS_RULES.minJoinInvestment}
-                      className="w-full pl-10 pr-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition-all"
+                      className="w-full pl-10 pr-4 py-3 border border-[#E8D5A3] bg-white text-[#1C1917] focus:border-[#C9A227]"
                       required
                     />
                   </div>
-                  <p className="text-xs text-gray-500 mt-1">
+                  <p className="text-xs text-[#6B645C] mt-1">
                     Minimum ₹{BUSINESS_RULES.minJoinInvestment}, maximum ₹{BUSINESS_RULES.maxJoinInvestment} for Autopay. Locked for 12 months for gold purchase.
                   </p>
                 </div>
@@ -306,7 +315,7 @@ export default function Register() {
                 <button
                   type="submit"
                   disabled={sendingOTP}
-                  className="w-full py-3 bg-gradient-to-r from-amber-500 to-amber-600 text-white font-semibold rounded-xl hover:from-amber-600 hover:to-amber-700 transition-all shadow-lg shadow-amber-200 disabled:opacity-50 flex items-center justify-center gap-2"
+                  className="w-full py-3 bg-[#1C1917] text-white font-semibold hover:bg-[#C9A227] transition-all disabled:opacity-50 flex items-center justify-center gap-2"
                 >
                   {sendingOTP ? (
                     <>
@@ -333,27 +342,27 @@ export default function Register() {
                 className="space-y-4"
                 autoComplete="one-time-code"
               >
-                <div className="p-4 bg-green-50 border border-green-200 rounded-xl">
-                  <p className="text-sm text-green-700 flex items-center gap-2">
+                <div className="p-4 bg-[#FFF8EE] border border-[#E8D5A3]">
+                  <p className="text-sm text-[#1C1917] flex items-center gap-2">
                     <CheckCircle className="w-4 h-4" />
                     OTP sent to +91 {formData.mobile}
                   </p>
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1.5">Enter OTP</label>
+                  <label className="block text-sm font-medium text-[#1C1917] mb-1.5">Enter OTP</label>
                   <input
                     key={otpFieldKey}
                     {...otpInputProps}
                     value={otp}
                     onChange={e => setOtp(e.target.value.replace(/\D/g, '').slice(0, 6))}
                     placeholder="Enter 6-digit OTP"
-                    className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition-all text-center text-2xl font-mono tracking-widest"
+                    className="w-full px-4 py-3 border border-[#E8D5A3] bg-white text-[#1C1917] focus:border-[#C9A227] text-center text-2xl font-mono tracking-widest"
                     required
                     autoFocus
                     disabled={loading}
                   />
-                  <p className="text-xs text-gray-500 mt-2">
+                  <p className="text-xs text-[#6B645C] mt-2">
                     Tip: copy the OTP from SMS, then tap Paste OTP.
                   </p>
                   <button
@@ -363,7 +372,7 @@ export default function Register() {
                       if (code) setOtp(code);
                       else showToast('info', 'Copy the OTP from SMS first', 'Paste OTP');
                     }}
-                    className="mt-2 w-full py-2.5 rounded-xl border border-amber-200 text-amber-700 text-sm font-semibold"
+                    className="mt-2 w-full py-2.5 border border-[#E8D5A3] text-[#1C1917] text-sm font-semibold hover:border-[#1C1917]"
                   >
                     Paste OTP from SMS
                   </button>
@@ -372,7 +381,7 @@ export default function Register() {
                 <button
                   type="submit"
                   disabled={loading || otp.length !== 6}
-                  className="w-full py-3 bg-gradient-to-r from-amber-500 to-amber-600 text-white font-semibold rounded-xl hover:from-amber-600 hover:to-amber-700 transition-all shadow-lg shadow-amber-200 disabled:opacity-50 flex items-center justify-center gap-2"
+                  className="w-full py-3 bg-[#1C1917] text-white font-semibold hover:bg-[#C9A227] transition-all disabled:opacity-50 flex items-center justify-center gap-2"
                 >
                   {loading ? (
                     <>
@@ -395,7 +404,7 @@ export default function Register() {
                       setOtp('');
                       setError('');
                     }}
-                    className="text-sm text-gray-500 hover:text-gray-700 flex items-center gap-1"
+                    className="text-sm text-[#6B645C] hover:text-[#1C1917] flex items-center gap-1"
                   >
                     <ArrowLeft className="w-4 h-4" />
                     Back
@@ -404,7 +413,7 @@ export default function Register() {
                     type="button"
                     onClick={handleResendOTP}
                     disabled={loading}
-                    className="text-sm text-amber-600 hover:text-amber-700 font-medium"
+                    className="text-sm text-[#C9A227] hover:text-[#A07812] font-medium"
                   >
                     Resend OTP
                   </button>
@@ -420,26 +429,26 @@ export default function Register() {
                 exit={{ opacity: 0, x: 20 }}
                 className="space-y-4"
               >
-                <div className="p-4 bg-amber-50 border border-amber-200 rounded-xl">
-                  <p className="text-sm text-amber-800 font-semibold mb-2">Complete Your Registration</p>
-                  <p className="text-xs text-amber-700">
+                <div className="p-4 bg-[#FFF8EE] border border-[#E8D5A3]">
+                  <p className="text-sm text-[#1C1917] font-semibold mb-2">Complete Your Registration</p>
+                  <p className="text-xs text-[#6B645C]">
                     Pay your first investment of <strong>₹{Number(formData.investmentAmount).toLocaleString()}</strong> to complete registration.
                     This amount will be locked for 12 months and can be used to purchase gold.
                   </p>
                 </div>
 
-                <div className="p-4 bg-gray-50 rounded-xl space-y-2">
+                <div className="p-4 bg-[#FFF8EE] border border-[#E8D5A3] space-y-2">
                   <div className="flex justify-between text-sm">
-                    <span className="text-gray-600">Name:</span>
+                    <span className="text-[#6B645C]">Name:</span>
                     <span className="font-medium">{formData.name}</span>
                   </div>
                   <div className="flex justify-between text-sm">
-                    <span className="text-gray-600">Mobile:</span>
+                    <span className="text-[#6B645C]">Mobile:</span>
                     <span className="font-medium">+91 {formData.mobile}</span>
                   </div>
                   <div className="flex justify-between text-sm">
-                    <span className="text-gray-600">Investment Amount:</span>
-                    <span className="font-bold text-amber-600">₹{Number(formData.investmentAmount).toLocaleString()}</span>
+                    <span className="text-[#6B645C]">Investment Amount:</span>
+                    <span className="font-bold text-[#C9A227]">₹{Number(formData.investmentAmount).toLocaleString()}</span>
                   </div>
                 </div>
 
@@ -454,7 +463,7 @@ export default function Register() {
                     });
                     setShowPayment(true);
                   }}
-                  className="w-full py-3 bg-gradient-to-r from-green-500 to-emerald-600 text-white font-semibold rounded-xl hover:from-green-600 hover:to-emerald-700 transition-all shadow-lg shadow-green-200 flex items-center justify-center gap-2"
+                  className="w-full py-3 bg-[#1C1917] text-white font-semibold hover:bg-[#C9A227] transition-all flex items-center justify-center gap-2"
                 >
                   <CreditCard className="w-5 h-5" />
                   Pay ₹{Number(formData.investmentAmount).toLocaleString()}
@@ -466,7 +475,7 @@ export default function Register() {
                     setStep('otp');
                     setError('');
                   }}
-                  className="w-full text-sm text-gray-500 hover:text-gray-700 flex items-center justify-center gap-1"
+                  className="w-full text-sm text-[#6B645C] hover:text-[#1C1917] flex items-center justify-center gap-1"
                 >
                   <ArrowLeft className="w-4 h-4" />
                   Back
@@ -485,15 +494,15 @@ export default function Register() {
                   initial={{ scale: 0 }}
                   animate={{ scale: 1 }}
                   transition={{ type: 'spring', delay: 0.2 }}
-                  className="w-20 h-20 bg-gradient-to-br from-green-400 to-emerald-500 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg shadow-green-500/30"
+                  className="w-20 h-20 bg-[#1C1917] rounded-full flex items-center justify-center mx-auto mb-4"
                 >
                   <CheckCircle className="w-10 h-10 text-white" />
                 </motion.div>
-                <h3 className="text-xl font-bold text-gray-900 mb-2">Registration Successful! 🎉</h3>
-                <p className="text-sm text-gray-600 mb-4">
-                  Welcome to Jewellbox Club! Your investment is locked for 12 months.
+                <h3 className="text-2xl font-[var(--font-heading)] text-[#1C1917] mb-2">Registration successful</h3>
+                <p className="text-sm text-[#6B645C] mb-4">
+                  Welcome to Jewellbox Club. Your investment is locked for 12 months.
                 </p>
-                <p className="text-xs text-gray-500">
+                <p className="text-xs text-[#6B645C]">
                   Opening your dashboard...
                 </p>
               </motion.div>
@@ -501,9 +510,9 @@ export default function Register() {
           </AnimatePresence>
 
           <div className="mt-6 text-center">
-            <p className="text-sm text-gray-500">
+            <p className="text-sm text-[#6B645C]">
               Already a member?{' '}
-              <Link to="/login" className="text-amber-600 font-medium hover:text-amber-700">Sign In</Link>
+              <Link to="/login" className="text-[#C9A227] font-medium hover:text-[#A07812]">Sign In</Link>
             </p>
           </div>
         </div>
@@ -524,6 +533,7 @@ export default function Register() {
           setError('Payment failed. You are not a member until payment succeeds.');
         }}
       />
+      </div>
     </div>
   );
 }

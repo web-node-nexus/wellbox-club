@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Gem, Phone, User, Scale, Loader2, CheckCircle } from 'lucide-react';
+import { X, Phone, User, Scale, Loader2, CheckCircle } from 'lucide-react';
 import { saveGoldOrder } from '../services/investmentService';
 
 interface OrderGoldModalProps {
@@ -83,66 +83,49 @@ export default function OrderGoldModal({ isOpen, onClose }: OrderGoldModalProps)
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-[80] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm"
+          className="fixed inset-0 z-[80] flex items-center justify-center p-4 bg-black/50"
           onClick={handleClose}
         >
           <motion.div
-            initial={{ scale: 0.95, opacity: 0, y: 16 }}
-            animate={{ scale: 1, opacity: 1, y: 0 }}
-            exit={{ scale: 0.95, opacity: 0, y: 16 }}
-            className="w-full max-w-md rounded-3xl bg-gradient-to-b from-[#2a1a4a] to-[#1a0f2e] border border-amber-400/30 shadow-2xl overflow-hidden"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 16 }}
+            className="w-full max-w-md bg-[#FFFFFF] border border-[#E8D5A3] overflow-hidden"
             onClick={e => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between p-5 border-b border-white/10">
-              <div className="flex items-center gap-3">
-                <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center">
-                  <Gem className="w-6 h-6 text-white" />
-                </div>
-                <div>
-                  <h3 className="text-lg font-bold text-white">Order Gold</h3>
-                  <p className="text-xs text-amber-200/80">Direct manufacturer purchase request</p>
-                </div>
+            <div className="flex items-center justify-between p-5 border-b border-[#E8D5A3]">
+              <div>
+                <p className="jb-kicker mb-1">Direct order</p>
+                <h3 className="font-[var(--font-heading)] text-2xl">Order Gold</h3>
               </div>
-              <button
-                type="button"
-                onClick={handleClose}
-                className="p-2 rounded-full hover:bg-white/10 text-white/70"
-              >
+              <button type="button" onClick={handleClose} className="p-2" aria-label="Close">
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             {done ? (
               <div className="p-8 text-center space-y-4">
-                <CheckCircle className="w-14 h-14 text-green-400 mx-auto" />
-                <h4 className="text-xl font-bold text-white">Order Received</h4>
-                <p className="text-sm text-white/70">
+                <CheckCircle className="w-12 h-12 text-[#C9A227] mx-auto" />
+                <h4 className="font-[var(--font-heading)] text-2xl">Order Received</h4>
+                <p className="text-sm text-[#6B645C]">
                   Our team will call you shortly with the live rate for {carat} · {grams}g.
                 </p>
-                <button
-                  type="button"
-                  onClick={handleClose}
-                  className="w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 text-purple-950 font-bold"
-                >
-                  Done
-                </button>
+                <button type="button" onClick={handleClose} className="jb-btn w-full">Done</button>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="p-5 space-y-4">
                 {error && (
-                  <div className="p-3 rounded-xl bg-red-500/15 border border-red-400/30 text-sm text-red-200">
-                    {error}
-                  </div>
+                  <div className="p-3 bg-red-50 border border-red-200 text-sm text-red-700">{error}</div>
                 )}
 
                 <div>
-                  <label className="block text-sm text-white/70 mb-1.5">Full Name *</label>
+                  <label className="block text-sm text-[#6B645C] mb-1.5">Full Name *</label>
                   <div className="relative">
-                    <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-amber-300/70" />
+                    <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#8A837A]" />
                     <input
                       value={name}
                       onChange={e => setName(e.target.value)}
-                      className="w-full pl-10 pr-4 py-3 rounded-xl bg-white/5 border border-white/15 text-white placeholder:text-white/30 focus:border-amber-400 focus:outline-none"
+                      className="w-full pl-10 pr-4 py-3 bg-white border border-[#E8D5A3]"
                       placeholder="Your name"
                       required
                     />
@@ -150,15 +133,15 @@ export default function OrderGoldModal({ isOpen, onClose }: OrderGoldModalProps)
                 </div>
 
                 <div>
-                  <label className="block text-sm text-white/70 mb-1.5">Mobile Number *</label>
+                  <label className="block text-sm text-[#6B645C] mb-1.5">Mobile Number *</label>
                   <div className="relative">
-                    <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-amber-300/70" />
-                    <span className="absolute left-10 top-1/2 -translate-y-1/2 text-sm text-white/50">+91</span>
+                    <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#8A837A]" />
+                    <span className="absolute left-10 top-1/2 -translate-y-1/2 text-sm text-[#8A837A]">+91</span>
                     <input
                       type="tel"
                       value={mobile}
                       onChange={e => setMobile(e.target.value.replace(/\D/g, '').slice(0, 10))}
-                      className="w-full pl-20 pr-4 py-3 rounded-xl bg-white/5 border border-white/15 text-white placeholder:text-white/30 focus:border-amber-400 focus:outline-none"
+                      className="w-full pl-20 pr-4 py-3 bg-white border border-[#E8D5A3]"
                       placeholder="10-digit mobile"
                       required
                     />
@@ -166,61 +149,47 @@ export default function OrderGoldModal({ isOpen, onClose }: OrderGoldModalProps)
                 </div>
 
                 <div>
-                  <label className="block text-sm text-white/70 mb-1.5">Carat *</label>
+                  <label className="block text-sm text-[#6B645C] mb-1.5">Carat *</label>
                   <select
                     value={carat}
                     onChange={e => setCarat(e.target.value as CaratOption)}
-                    className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-white focus:border-amber-400 focus:outline-none"
+                    className="w-full px-4 py-3 bg-white border border-[#E8D5A3]"
                   >
-                    <option value="24K" className="bg-[#2a1a4a]">24K</option>
-                    <option value="22K" className="bg-[#2a1a4a]">22K</option>
-                    <option value="21K" className="bg-[#2a1a4a]">21K</option>
-                    <option value="20K" className="bg-[#2a1a4a]">20K</option>
-                    <option value="18K" className="bg-[#2a1a4a]">18K</option>
-                    <option value="16K" className="bg-[#2a1a4a]">16K</option>
-                    <option value="14K" className="bg-[#2a1a4a]">14K</option>
-                    <option value="12K" className="bg-[#2a1a4a]">12K</option>
-                    <option value="10K" className="bg-[#2a1a4a]">10K</option>
-                    <option value="9K" className="bg-[#2a1a4a]">9K</option>
+                    {CARAT_OPTIONS.map(option => (
+                      <option key={option} value={option}>{option}</option>
+                    ))}
                   </select>
                 </div>
 
                 <div>
-                  <label className="block text-sm text-white/70 mb-1.5">Weight (grams) *</label>
+                  <label className="block text-sm text-[#6B645C] mb-1.5">Weight (grams) *</label>
                   <div className="relative">
-                    <Scale className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-amber-300/70" />
+                    <Scale className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#8A837A]" />
                     <input
                       type="number"
                       min={0.1}
                       step={0.1}
                       value={grams}
                       onChange={e => setGrams(e.target.value)}
-                      className="w-full pl-10 pr-4 py-3 rounded-xl bg-white/5 border border-white/15 text-white placeholder:text-white/30 focus:border-amber-400 focus:outline-none"
+                      className="w-full pl-10 pr-4 py-3 bg-white border border-[#E8D5A3]"
                       placeholder="e.g. 10"
                       required
                     />
                   </div>
                 </div>
 
-                <p className="text-xs text-amber-200/70">
-                  Live manufacturer rate will be confirmed on call. This request goes to Admin.
+                <p className="text-xs text-[#6B645C]">
+                  Live manufacturer rate will be confirmed on call.
                 </p>
 
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-500 via-yellow-500 to-amber-600 text-purple-950 font-bold shadow-lg shadow-amber-500/30 disabled:opacity-60 flex items-center justify-center gap-2"
-                >
+                <button type="submit" disabled={loading} className="jb-btn w-full disabled:opacity-60">
                   {loading ? (
                     <>
-                      <Loader2 className="w-5 h-5 animate-spin" />
+                      <Loader2 className="w-4 h-4 animate-spin" />
                       Submitting...
                     </>
                   ) : (
-                    <>
-                      <Gem className="w-5 h-5" />
-                      Place Gold Order
-                    </>
+                    'Place Gold Order'
                   )}
                 </button>
               </form>

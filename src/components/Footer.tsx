@@ -1,51 +1,56 @@
 import { Link } from 'react-router-dom';
-import { Crown, Phone, Mail, MapPin, Facebook, Instagram, Twitter, Youtube, MessageCircle } from 'lucide-react';
+import { Phone, Mail, MapPin, Facebook, Instagram, Twitter, Youtube, MessageCircle } from 'lucide-react';
+import { goldImages } from '../data/goldImages';
+import BrandLogo from './BrandLogo';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="relative bg-gradient-to-b from-purple-950 via-[#0f0520] to-black text-white overflow-hidden">
-      {/* Decorative top border */}
-      <div className="h-1 bg-gradient-to-r from-transparent via-amber-500 to-transparent" />
-      
-      {/* Background glow */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-96 bg-amber-500/5 rounded-full blur-3xl" />
+    <footer className="bg-[#16110A] text-[#FFF8EE]">
+      <div className="grid lg:grid-cols-2 min-h-[42vh]">
+        <div className="relative min-h-[280px]">
+          <img src={goldImages.necklace1} alt="" className="jb-jewel absolute inset-0 h-full w-full object-cover" />
+          <span className="jb-sparkle" aria-hidden />
+        </div>
+        <div className="flex flex-col justify-center px-6 sm:px-12 lg:px-16 py-16 bg-[radial-gradient(circle_at_20%_20%,rgba(240,199,94,0.18),transparent_40%),#16110A]">
+          <p className="jb-kicker mb-4 text-[#F0C75E]">Visit the showroom</p>
+          <div className="jb-gold-rule mb-6" />
+          <h2 className="font-[var(--font-heading)] text-4xl lg:text-6xl leading-[1.14] mb-8 overflow-visible">Gold, chosen with care.</h2>
+          <Link to="/gold-showroom-public" className="jb-btn-gold self-start">
+            Shop the collection
+          </Link>
+        </div>
+      </div>
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 lg:pt-16 pb-8">
-        {/* Main Footer Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 mb-10 sm:mb-12">
-          {/* Brand */}
-          <div className="lg:col-span-1">
-            <Link to="/" onClick={() => window.scrollTo(0, 0)} className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 bg-gradient-to-br from-yellow-400 to-amber-600 rounded-xl flex items-center justify-center">
-                <Crown className="w-6 h-6 text-purple-900" />
-              </div>
-              <div>
-                <h3 className="text-xl font-bold font-[var(--font-heading)]">
-                  <span className="gradient-text">Jewellbox</span> Club
-                </h3>
-              </div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+          <div>
+            <Link to="/" onClick={() => window.scrollTo(0, 0)} className="inline-flex items-center gap-3 mb-4">
+              <BrandLogo size={52} />
+              <span>
+                <p className="font-display text-3xl">Jewellbox Club</p>
+                <p className="text-[10px] tracking-[0.28em] uppercase text-[#F0C75E] mt-1">Fine Gold Jewellery</p>
+              </span>
             </Link>
-            <p className="text-sm text-white/60 leading-relaxed mb-4">
-              India's premium gold investment & referral platform. Earn together, grow together, own gold directly from manufacturers.
+            <p className="text-sm text-white/60 leading-relaxed">
+              BIS hallmarked 22K and 24K gold, sourced directly from manufacturers. Transparent weights, refined craftsmanship, and a members club for gold savings.
             </p>
-            <p className="text-xs text-amber-400/70 italic">
-              "Your gold dream, fulfilled." 💛
-            </p>
-            {/* Social Links */}
             <div className="flex items-center gap-3 mt-6">
               {[Facebook, Instagram, Twitter, Youtube, MessageCircle].map((Icon, i) => (
-                <a key={i} href="#" className="w-9 h-9 bg-white/5 border border-white/10 rounded-lg flex items-center justify-center hover:bg-amber-500/20 hover:border-amber-500/30 transition-all">
-                  <Icon className="w-4 h-4 text-white/60 hover:text-amber-400" />
+                <a
+                  key={i}
+                  href="#"
+                  className="w-9 h-9 border border-white/15 flex items-center justify-center hover:border-[#F0C75E] transition-colors"
+                >
+                  <Icon className="w-4 h-4 text-white/70" />
                 </a>
               ))}
             </div>
           </div>
 
-          {/* Quick Links */}
           <div>
-            <h4 className="text-sm font-semibold text-amber-400 uppercase tracking-wider mb-4">Quick Links</h4>
+            <h4 className="text-xs font-semibold tracking-[0.18em] uppercase text-[#F0C75E] mb-4">Explore</h4>
             <ul className="space-y-2.5">
               {[
                 { label: 'Home', path: '/' },
@@ -59,7 +64,7 @@ export default function Footer() {
                   <Link
                     to={link.path}
                     onClick={() => window.scrollTo(0, 0)}
-                    className="inline-flex min-h-11 items-center text-sm sm:text-sm text-white/60 hover:text-amber-400 transition-colors py-1.5"
+                    className="text-sm text-white/60 hover:text-[#F0C75E] transition-colors"
                   >
                     {link.label}
                   </Link>
@@ -68,9 +73,8 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Policies */}
           <div>
-            <h4 className="text-sm font-semibold text-amber-400 uppercase tracking-wider mb-4">Policies</h4>
+            <h4 className="text-xs font-semibold tracking-[0.18em] uppercase text-[#F0C75E] mb-4">Policies</h4>
             <ul className="space-y-2.5">
               {[
                 { label: 'About Us', path: '/about' },
@@ -84,7 +88,7 @@ export default function Footer() {
                   <Link
                     to={link.path}
                     onClick={() => window.scrollTo(0, 0)}
-                    className="inline-flex min-h-11 items-center text-sm text-white/60 hover:text-amber-400 transition-colors py-1.5"
+                    className="text-sm text-white/60 hover:text-[#F0C75E] transition-colors"
                   >
                     {link.label}
                   </Link>
@@ -93,23 +97,22 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Contact */}
           <div>
-            <h4 className="text-sm font-semibold text-amber-400 uppercase tracking-wider mb-4">Get in Touch</h4>
+            <h4 className="text-xs font-semibold tracking-[0.18em] uppercase text-[#F0C75E] mb-4">Visit</h4>
             <ul className="space-y-3">
               <li className="flex items-start gap-3">
-                <Phone className="w-4 h-4 text-amber-400 mt-0.5 flex-shrink-0" />
+                <Phone className="w-4 h-4 text-[#F0C75E] mt-0.5 shrink-0" />
                 <div>
                   <p className="text-sm text-white/80">+91 98765 43210</p>
-                  <p className="text-xs text-white/40">Mon-Sat, 10AM-7PM</p>
+                  <p className="text-xs text-white/40">Mon–Sat, 10AM–7PM</p>
                 </div>
               </li>
               <li className="flex items-start gap-3">
-                <Mail className="w-4 h-4 text-amber-400 mt-0.5 flex-shrink-0" />
+                <Mail className="w-4 h-4 text-[#F0C75E] mt-0.5 shrink-0" />
                 <p className="text-sm text-white/80">support@jewellbox.club</p>
               </li>
               <li className="flex items-start gap-3">
-                <MapPin className="w-4 h-4 text-amber-400 mt-0.5 flex-shrink-0" />
+                <MapPin className="w-4 h-4 text-[#F0C75E] mt-0.5 shrink-0" />
                 <p className="text-sm text-white/80">Jaipur, Rajasthan, India</p>
               </li>
             </ul>
@@ -117,24 +120,19 @@ export default function Footer() {
               href="https://wa.me/919876543210"
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-4 inline-flex items-center gap-2 px-4 py-2 bg-green-600/20 border border-green-500/30 rounded-lg text-green-400 text-sm hover:bg-green-600/30 transition-colors"
+              className="mt-5 inline-flex items-center gap-2 px-4 py-2 border border-white/20 text-sm text-white/80 hover:border-[#F0C75E] hover:text-[#F0C75E] transition-colors"
             >
               <MessageCircle className="w-4 h-4" />
-              WhatsApp Us
+              WhatsApp
             </a>
           </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-white/40">
-            © {currentYear} Jwellbox Club. All rights reserved. Made with 💛 in India.
-          </p>
+        <div className="border-t border-white/10 pt-6 flex flex-col md:flex-row items-center justify-between gap-3">
+          <p className="text-xs text-white/40">© {currentYear} Jewellbox Club. All rights reserved.</p>
           <div className="flex items-center gap-4 text-xs text-white/40">
             <span>BIS Hallmarked</span>
-            <span>•</span>
-            <span>100% Secure</span>
-            <span>•</span>
+            <span>Secure Checkout</span>
             <span>Direct from Manufacturer</span>
           </div>
         </div>

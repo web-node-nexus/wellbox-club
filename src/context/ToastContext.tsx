@@ -40,10 +40,17 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   };
 
   const colors = {
-    success: 'from-green-500 to-emerald-600 border-green-400',
-    error: 'from-red-500 to-rose-600 border-red-400',
-    warning: 'from-amber-500 to-orange-600 border-amber-400',
-    info: 'from-blue-500 to-indigo-600 border-blue-400',
+    success: 'border-[#F0C75E]',
+    error: 'border-[#8B3A3A]',
+    warning: 'border-[#C9A227]',
+    info: 'border-[#1C1917]',
+  };
+
+  const iconColors = {
+    success: 'text-[#C9A227]',
+    error: 'text-[#8B3A3A]',
+    warning: 'text-[#C9A227]',
+    info: 'text-[#1C1917]',
   };
 
   return (
@@ -59,15 +66,15 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                 initial={{ opacity: 0, x: 100, scale: 0.8 }}
                 animate={{ opacity: 1, x: 0, scale: 1 }}
                 exit={{ opacity: 0, x: 100, scale: 0.8 }}
-                className={`bg-gradient-to-r ${colors[toast.type]} border rounded-xl p-4 shadow-2xl backdrop-blur-xl`}
+                className={`bg-[#FFFFFF] ${colors[toast.type]} border p-4 shadow-lg`}
               >
                 <div className="flex items-start gap-3">
-                  <Icon className="w-5 h-5 text-white flex-shrink-0 mt-0.5" />
+                  <Icon className={`w-5 h-5 ${iconColors[toast.type]} flex-shrink-0 mt-0.5`} />
                   <div className="flex-1 min-w-0">
-                    {toast.title && <p className="font-semibold text-white text-sm">{toast.title}</p>}
-                    <p className="text-white/90 text-sm">{toast.message}</p>
+                    {toast.title && <p className="font-semibold text-[#1C1917] text-sm">{toast.title}</p>}
+                    <p className="text-[#5C564E] text-sm">{toast.message}</p>
                   </div>
-                  <button onClick={() => removeToast(toast.id)} className="text-white/60 hover:text-white">
+                  <button onClick={() => removeToast(toast.id)} className="text-[#6B645C] hover:text-[#1C1917]">
                     <X className="w-4 h-4" />
                   </button>
                 </div>

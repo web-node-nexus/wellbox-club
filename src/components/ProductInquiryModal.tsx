@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Eye, ShoppingCart, Scale, Gem, Phone, User, Loader2, CheckCircle } from 'lucide-react';
+import { X, ShoppingCart, Scale, Gem, Phone, User, Loader2, CheckCircle } from 'lucide-react';
 import { saveGoldOrder } from '../services/investmentService';
 import { useAuth } from '../context/AuthContext';
 
@@ -111,91 +111,79 @@ export default function ProductInquiryModal({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-[90] flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/70 backdrop-blur-sm"
+          className="fixed inset-0 z-[90] flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/50"
           onClick={handleClose}
         >
           <motion.div
             initial={{ y: 40, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: 40, opacity: 0 }}
-            className="w-full max-w-lg max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-gradient-to-b from-[#2a1a4a] to-[#1a0f2e] border border-amber-400/30 shadow-2xl"
+            className="w-full max-w-lg max-h-[92vh] overflow-y-auto bg-[#FFFFFF] border border-[#E8D5A3]"
             onClick={e => e.stopPropagation()}
           >
-            {/* Header image */}
-            <div className="relative h-48 sm:h-56 bg-gradient-to-br from-amber-900/40 to-purple-900/40">
-              {product.image ? (
-                <img src={product.image} alt={product.name} className="w-full h-full object-cover" />
-              ) : (
-                <div className="w-full h-full flex items-center justify-center text-6xl">💎</div>
-              )}
+            <div className="relative h-56 bg-[#EFE8DC]">
+              <img
+                src={product.image || '/jewellery/collection.jpg'}
+                alt={product.name}
+                className="w-full h-full object-cover"
+              />
               <button
                 type="button"
                 onClick={handleClose}
-                className="absolute top-3 right-3 p-2 rounded-full bg-black/50 text-white hover:bg-black/70"
+                className="absolute top-3 right-3 p-2 bg-[#FFFFFF] text-[#1C1917]"
+                aria-label="Close"
               >
                 <X className="w-5 h-5" />
               </button>
               <div className="absolute bottom-3 left-3 flex gap-2">
-                <span className="px-3 py-1 rounded-full bg-amber-500 text-purple-950 text-xs font-bold">
-                  {product.purity}
-                </span>
-                <span className="px-3 py-1 rounded-full bg-white/15 text-white text-xs font-semibold border border-white/20">
-                  {product.category}
-                </span>
+                <span className="px-3 py-1 bg-[#FFFFFF] text-[10px] tracking-[0.16em] uppercase">{product.purity}</span>
+                <span className="px-3 py-1 bg-[#FFFFFF] text-[10px] tracking-[0.16em] uppercase">{product.category}</span>
               </div>
             </div>
 
-            <div className="p-5 sm:p-6 space-y-4">
+            <div className="p-6 space-y-4">
               {done ? (
                 <div className="text-center space-y-3 py-4">
-                  <CheckCircle className="w-14 h-14 text-green-400 mx-auto" />
-                  <h3 className="text-xl font-bold text-white">Request Sent to Admin</h3>
-                  <p className="text-sm text-white/70">
+                  <CheckCircle className="w-12 h-12 text-[#C9A227] mx-auto" />
+                  <h3 className="font-[var(--font-heading)] text-2xl">Request Sent</h3>
+                  <p className="text-sm text-[#6B645C]">
                     {product.name} · {gramsLabel} — our team will call you shortly with the live rate.
                   </p>
-                  <button
-                    type="button"
-                    onClick={handleClose}
-                    className="w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 text-purple-950 font-bold"
-                  >
-                    Done
-                  </button>
+                  <button type="button" onClick={handleClose} className="jb-btn w-full">Done</button>
                 </div>
               ) : mode === 'detail' && !confirmStep ? (
                 <>
                   <div>
-                    <div className="flex items-center gap-2 text-amber-300 text-xs font-semibold uppercase tracking-wide mb-1">
-                      <Eye className="w-3.5 h-3.5" /> Product Details
-                    </div>
-                    <h3 className="text-xl sm:text-2xl font-bold text-white">{product.name}</h3>
+                    <p className="jb-kicker mb-2">Product details</p>
+                    <h3 className="font-[var(--font-heading)] text-3xl">{product.name}</h3>
                     {product.desc && (
-                      <p className="mt-2 text-sm text-white/70 leading-relaxed">{product.desc}</p>
+                      <p className="mt-2 text-sm text-[#6B645C] leading-relaxed">{product.desc}</p>
                     )}
                   </div>
 
                   <div className="grid grid-cols-2 gap-3">
-                    <div className="rounded-xl bg-white/5 border border-white/10 p-3">
-                      <p className="text-[10px] uppercase text-white/40">Weight</p>
-                      <p className="flex items-center gap-1.5 font-bold text-amber-300 mt-0.5">
+                    <div className="border border-[#E8D5A3] p-3">
+                      <p className="text-[10px] uppercase tracking-[0.16em] text-[#6B645C]">Weight</p>
+                      <p className="flex items-center gap-1.5 font-medium mt-1">
                         <Scale className="w-4 h-4" /> {gramsLabel}
                       </p>
                     </div>
-                    <div className="rounded-xl bg-white/5 border border-white/10 p-3">
-                      <p className="text-[10px] uppercase text-white/40">Purity</p>
-                      <p className="flex items-center gap-1.5 font-bold text-amber-300 mt-0.5">
+                    <div className="border border-[#E8D5A3] p-3">
+                      <p className="text-[10px] uppercase tracking-[0.16em] text-[#6B645C]">Purity</p>
+                      <p className="flex items-center gap-1.5 font-medium mt-1">
                         <Gem className="w-4 h-4" /> {product.purity}
                       </p>
                     </div>
                     {product.making && (
-                      <div className="rounded-xl bg-white/5 border border-white/10 p-3 col-span-2">
-                        <p className="text-[10px] uppercase text-white/40">Making charges</p>
-                        <p className="font-semibold text-white mt-0.5">{product.making}</p>
+                      <div className="border border-[#E8D5A3] p-3 col-span-2">
+                        <p className="text-[10px] uppercase tracking-[0.16em] text-[#6B645C]">Making charges</p>
+                        <p className="font-medium mt-1">{product.making}</p>
                       </div>
                     )}
                   </div>
 
-                  <p className="text-xs text-amber-200/70">
-                    Price is confirmed on call (manufacturer live rate). No online payment here.
+                  <p className="text-xs text-[#6B645C]">
+                    Price is confirmed on call at the manufacturer live rate.
                   </p>
 
                   <button
@@ -204,85 +192,69 @@ export default function ProductInquiryModal({
                       onSwitchToBuy?.();
                       startBuyConfirm();
                     }}
-                    className="w-full min-h-12 py-3.5 rounded-xl bg-gradient-to-r from-amber-500 via-yellow-500 to-amber-600 text-purple-950 font-bold flex items-center justify-center gap-2"
+                    className="jb-btn w-full"
                   >
-                    <ShoppingCart className="w-5 h-5" /> Buy Now
+                    <ShoppingCart className="w-4 h-4" /> Buy Now
                   </button>
                 </>
               ) : (
                 <>
                   <div>
-                    <div className="flex items-center gap-2 text-amber-300 text-xs font-semibold uppercase tracking-wide mb-1">
-                      <ShoppingCart className="w-3.5 h-3.5" /> Confirm Buy Request
-                    </div>
-                    <h3 className="text-lg sm:text-xl font-bold text-white">{product.name}</h3>
-                    <p className="text-sm text-white/60 mt-1">
-                      {gramsLabel} · {product.purity} — details will be shared with Admin.
+                    <p className="jb-kicker mb-2">Confirm request</p>
+                    <h3 className="font-[var(--font-heading)] text-2xl">{product.name}</h3>
+                    <p className="text-sm text-[#6B645C] mt-1">
+                      {gramsLabel} · {product.purity} — details will be shared with our team.
                     </p>
                   </div>
 
                   {error && (
-                    <div className="p-3 rounded-xl bg-red-500/15 border border-red-400/30 text-sm text-red-200">
-                      {error}
-                    </div>
+                    <div className="p-3 bg-red-50 border border-red-200 text-sm text-red-700">{error}</div>
                   )}
 
                   <form onSubmit={submitBuy} className="space-y-3">
                     <div>
-                      <label className="block text-sm text-white/70 mb-1.5">Full Name *</label>
+                      <label className="block text-sm text-[#6B645C] mb-1.5">Full Name *</label>
                       <div className="relative">
-                        <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-amber-300/70" />
+                        <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#8A837A]" />
                         <input
                           value={name}
                           onChange={e => setName(e.target.value)}
-                          className="w-full pl-10 pr-4 py-3 rounded-xl bg-white/5 border border-white/15 text-white placeholder:text-white/30 focus:border-amber-400 focus:outline-none"
+                          className="w-full pl-10 pr-4 py-3 bg-white border border-[#E8D5A3]"
                           placeholder="Your name"
                           required
                         />
                       </div>
                     </div>
                     <div>
-                      <label className="block text-sm text-white/70 mb-1.5">Mobile Number *</label>
+                      <label className="block text-sm text-[#6B645C] mb-1.5">Mobile Number *</label>
                       <div className="relative">
-                        <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-amber-300/70" />
-                        <span className="absolute left-10 top-1/2 -translate-y-1/2 text-sm text-white/50">
-                          +91
-                        </span>
+                        <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#8A837A]" />
+                        <span className="absolute left-10 top-1/2 -translate-y-1/2 text-sm text-[#8A837A]">+91</span>
                         <input
                           type="tel"
                           value={mobile}
                           onChange={e => setMobile(e.target.value.replace(/\D/g, '').slice(0, 10))}
-                          className="w-full pl-20 pr-4 py-3 rounded-xl bg-white/5 border border-white/15 text-white placeholder:text-white/30 focus:border-amber-400 focus:outline-none"
+                          className="w-full pl-20 pr-4 py-3 bg-white border border-[#E8D5A3]"
                           placeholder="10-digit mobile"
                           required
                         />
                       </div>
                     </div>
 
-                    <p className="text-xs text-amber-200/70">
-                      On confirm, this request is shared with Admin. Our team will call you with the live rate.
+                    <p className="text-xs text-[#6B645C]">
+                      On confirm, this request is sent to our team. We will call you with the live rate.
                     </p>
 
                     <div className="flex flex-col sm:flex-row gap-2 pt-1">
-                      <button
-                        type="button"
-                        onClick={handleClose}
-                        className="flex-1 min-h-12 py-3 rounded-xl border border-white/20 text-white/80 font-medium"
-                      >
-                        Cancel
-                      </button>
-                      <button
-                        type="submit"
-                        disabled={loading}
-                        className="flex-1 min-h-12 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 text-purple-950 font-bold disabled:opacity-60 flex items-center justify-center gap-2"
-                      >
+                      <button type="button" onClick={handleClose} className="jb-btn-outline flex-1">Cancel</button>
+                      <button type="submit" disabled={loading} className="jb-btn flex-1 disabled:opacity-60">
                         {loading ? (
                           <>
-                            <Loader2 className="w-5 h-5 animate-spin" /> Sending...
+                            <Loader2 className="w-4 h-4 animate-spin" /> Sending...
                           </>
                         ) : (
                           <>
-                            <CheckCircle className="w-5 h-5" /> Confirm & Send to Admin
+                            <CheckCircle className="w-4 h-4" /> Confirm request
                           </>
                         )}
                       </button>

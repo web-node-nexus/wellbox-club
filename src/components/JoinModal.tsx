@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  X, Crown, User, Phone, MapPin, Tag, CheckCircle, Loader2, Sparkles, ShoppingBag,
+  X, Crown, User, Phone, MapPin, Tag, CheckCircle, Loader2, ShoppingBag,
   ArrowRight, ArrowLeft, CreditCard, IndianRupee,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
@@ -320,53 +320,47 @@ export default function JoinModal({
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.9, opacity: 0, y: 20 }}
             transition={{ type: 'spring', damping: 25 }}
-            className="relative w-full max-w-md bg-gradient-to-b from-purple-950 to-[#0f0520] rounded-3xl border border-amber-500/20 shadow-2xl shadow-amber-500/10 overflow-hidden max-h-[90vh] overflow-y-auto"
+            className="relative w-full max-w-md bg-[#FFFFFF] rounded-sm border border-[#E8D5A3] shadow-2xl overflow-hidden max-h-[90vh] overflow-y-auto"
           >
             <button
               onClick={handleClose}
-              className="absolute top-4 right-4 z-10 w-8 h-8 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20 transition-colors"
+              className="absolute top-4 right-4 z-10 w-8 h-8 bg-[#F3EEE6] rounded-full flex items-center justify-center hover:bg-[#E8D5A3] transition-colors"
             >
-              <X className="w-4 h-4 text-white" />
+              <X className="w-4 h-4 text-[#1C1917]" />
             </button>
 
-            <div className="bg-gradient-to-r from-amber-500/20 to-purple-500/20 p-6 pb-4 border-b border-white/5">
+            <div className="bg-[#FFF8EE] p-6 pb-4 border-b border-[#E8D5A3]">
               <div className="flex items-center gap-3 mb-4">
                 <div
-                  className={`w-10 h-10 rounded-xl flex items-center justify-center ${
-                    activeTab === 'leader'
-                      ? 'bg-gradient-to-br from-purple-500 to-pink-500'
-                      : activeTab === 'individual'
-                        ? 'bg-gradient-to-br from-blue-500 to-cyan-500'
-                        : 'bg-gradient-to-br from-yellow-400 to-amber-600'
-                  }`}
+                  className="w-10 h-10 rounded-sm flex items-center justify-center bg-[#1C1917]"
                 >
                   {activeTab === 'leader' ? (
                     <Crown className="w-5 h-5 text-white" />
                   ) : activeTab === 'individual' ? (
                     <ShoppingBag className="w-5 h-5 text-white" />
                   ) : (
-                    <User className="w-5 h-5 text-purple-900" />
+                    <User className="w-5 h-5 text-white" />
                   )}
                 </div>
                 <div>
-                  <h2 className="text-xl font-bold font-[var(--font-heading)] text-white">
+                  <h2 className="text-xl font-bold font-[var(--font-heading)] text-[#1C1917]">
                     {activeTab === 'leader'
                       ? 'Join as Leader'
                       : activeTab === 'individual'
                         ? 'Join as Buyer'
                         : 'Join as Member'}
                   </h2>
-                  <p className="text-xs text-amber-300/70">OTP signup — no password needed</p>
+                  <p className="text-xs text-[#6B645C]">OTP signup — no password needed</p>
                 </div>
               </div>
               {lockTab ? (
                 <div
-                  className={`inline-flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-semibold ${
+                  className={`inline-flex items-center gap-2 px-3 py-2 rounded-sm text-sm font-semibold ${
                     activeTab === 'leader'
-                      ? 'bg-gradient-to-r from-purple-500 to-pink-500 text-white'
+                      ? 'bg-[#1C1917] text-white'
                       : activeTab === 'individual'
-                        ? 'bg-gradient-to-r from-blue-500 to-cyan-500 text-white'
-                        : 'bg-gradient-to-r from-amber-500 to-yellow-500 text-purple-900'
+                        ? 'bg-[#1C1917] text-white'
+                        : 'bg-[#1C1917] text-white'
                   }`}
                 >
                   {activeTab === 'leader' ? (
@@ -383,14 +377,14 @@ export default function JoinModal({
                       : 'Member registration'}
                 </div>
               ) : (
-                <div className="flex gap-2 bg-black/30 rounded-xl p-1">
+                <div className="flex gap-2 bg-[#F3EEE6] rounded-sm p-1">
                   <button
                     type="button"
                     onClick={() => resetTab('member')}
                     className={`flex-1 py-2.5 rounded-lg text-sm font-medium transition-all ${
                       activeTab === 'member'
-                        ? 'bg-gradient-to-r from-amber-500 to-yellow-500 text-purple-900 shadow-lg'
-                        : 'text-white/60 hover:text-white'
+                        ? 'bg-[#1C1917] text-white shadow-lg'
+                        : 'text-[#1C1917]/60 hover:text-[#1C1917]'
                     }`}
                   >
                     <User className="w-4 h-4 inline mr-1" /> Member
@@ -400,8 +394,8 @@ export default function JoinModal({
                     onClick={() => resetTab('leader')}
                     className={`flex-1 py-2.5 rounded-lg text-sm font-medium transition-all ${
                       activeTab === 'leader'
-                        ? 'bg-gradient-to-r from-purple-500 to-pink-500 text-white shadow-lg'
-                        : 'text-white/60 hover:text-white'
+                        ? 'bg-[#1C1917] text-white'
+                        : 'text-[#1C1917]/60 hover:text-[#1C1917]'
                     }`}
                   >
                     <Crown className="w-4 h-4 inline mr-1" /> Leader
@@ -411,8 +405,8 @@ export default function JoinModal({
                     onClick={() => resetTab('individual')}
                     className={`flex-1 py-2.5 rounded-lg text-sm font-medium transition-all ${
                       activeTab === 'individual'
-                        ? 'bg-gradient-to-r from-blue-500 to-cyan-500 text-white shadow-lg'
-                        : 'text-white/60 hover:text-white'
+                        ? 'bg-[#1C1917] text-white'
+                        : 'text-[#1C1917]/60 hover:text-[#1C1917]'
                     }`}
                   >
                     <ShoppingBag className="w-4 h-4 inline mr-1" /> Buyer
@@ -425,40 +419,40 @@ export default function JoinModal({
               {step === 'form' && (
                 <motion.form initial={{ opacity: 0 }} animate={{ opacity: 1 }} onSubmit={handleSendOTP} className="space-y-4">
                   <div>
-                    <label className="block text-xs font-medium text-white/60 mb-1.5">Full Name *</label>
+                    <label className="block text-xs font-medium text-[#1C1917]/60 mb-1.5">Full Name *</label>
                     <div className="relative">
-                      <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/30" />
-                      <input type="text" value={formData.name} onChange={e => setFormData(p => ({ ...p, name: e.target.value }))} placeholder="Enter your full name" className={`w-full pl-10 pr-4 py-3.5 bg-white/5 border ${errors.name ? 'border-red-500' : 'border-white/10'} rounded-xl text-white placeholder-white/30 focus:border-amber-500/50 text-base`} />
+                      <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#1C1917]/30" />
+                      <input type="text" value={formData.name} onChange={e => setFormData(p => ({ ...p, name: e.target.value }))} placeholder="Enter your full name" className={`w-full pl-10 pr-4 py-3.5 bg-white border ${errors.name ? 'border-red-500' : 'border-[#E8D5A3]'} rounded-sm text-[#1C1917] placeholder-[#8A837A] focus:border-[#C9A227] text-base`} />
                     </div>
                     {errors.name && <p className="text-xs text-red-400 mt-1">{errors.name}</p>}
                   </div>
 
                   <div>
-                    <label className="block text-xs font-medium text-white/60 mb-1.5">Mobile Number *</label>
+                    <label className="block text-xs font-medium text-[#1C1917]/60 mb-1.5">Mobile Number *</label>
                     <div className="relative">
-                      <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/30" />
-                      <span className="absolute left-10 top-1/2 -translate-y-1/2 text-sm text-white/40">+91</span>
-                      <input type="tel" value={formData.mobile} onChange={e => setFormData(p => ({ ...p, mobile: e.target.value.replace(/\D/g, '').slice(0, 10) }))} placeholder="9876543210" className={`w-full pl-20 pr-4 py-3.5 bg-white/5 border ${errors.mobile ? 'border-red-500' : 'border-white/10'} rounded-xl text-white placeholder-white/30 focus:border-amber-500/50 text-base`} />
+                      <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#1C1917]/30" />
+                      <span className="absolute left-10 top-1/2 -translate-y-1/2 text-sm text-[#1C1917]/40">+91</span>
+                      <input type="tel" value={formData.mobile} onChange={e => setFormData(p => ({ ...p, mobile: e.target.value.replace(/\D/g, '').slice(0, 10) }))} placeholder="9876543210" className={`w-full pl-20 pr-4 py-3.5 bg-white border ${errors.mobile ? 'border-red-500' : 'border-[#E8D5A3]'} rounded-sm text-[#1C1917] placeholder-[#8A837A] focus:border-[#C9A227] text-base`} />
                     </div>
                     {errors.mobile && <p className="text-xs text-red-400 mt-1">{errors.mobile}</p>}
                   </div>
 
                   {(activeTab === 'member' || activeTab === 'leader') && (
                     <div>
-                      <label className="block text-xs font-medium text-white/60 mb-1.5">First Investment (₹) *</label>
+                      <label className="block text-xs font-medium text-[#1C1917]/60 mb-1.5">First Investment (₹) *</label>
                       <div className="relative">
-                        <IndianRupee className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/30" />
+                        <IndianRupee className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#1C1917]/30" />
                         <input
                           type="number"
                           min={BUSINESS_RULES.minJoinInvestment}
                           value={formData.investmentAmount}
                           onChange={e => setFormData(p => ({ ...p, investmentAmount: e.target.value }))}
                           placeholder={`Minimum ₹${BUSINESS_RULES.minJoinInvestment}`}
-                          className={`w-full pl-10 pr-4 py-3.5 bg-white/5 border ${errors.investmentAmount ? 'border-red-500' : 'border-white/10'} rounded-xl text-white placeholder-white/30 focus:border-amber-500/50 text-base`}
+                          className={`w-full pl-10 pr-4 py-3.5 bg-white border ${errors.investmentAmount ? 'border-red-500' : 'border-[#E8D5A3]'} rounded-sm text-[#1C1917] placeholder-[#8A837A] focus:border-[#C9A227] text-base`}
                         />
                       </div>
                       {errors.investmentAmount && <p className="text-xs text-red-400 mt-1">{errors.investmentAmount}</p>}
-                      <p className="text-[11px] text-amber-300/70 mt-1.5">
+                      <p className="text-[11px] text-[#6B645C] mt-1.5">
                         {activeTab === 'leader'
                           ? `You join as a Leader (L1/L2 same as members). Leader ${BUSINESS_RULES.leaderPercent}% team income unlocks at ${BUSINESS_RULES.leaderTeamRequirement} team members. `
                           : 'You join as a Member — Leader status is only for those who register via the Leader form. '}
@@ -471,10 +465,10 @@ export default function JoinModal({
 
                   {(activeTab === 'leader' || activeTab === 'individual') && (
                     <div>
-                      <label className="block text-xs font-medium text-white/60 mb-1.5">City *</label>
+                      <label className="block text-xs font-medium text-[#1C1917]/60 mb-1.5">City *</label>
                       <div className="relative">
-                        <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/30" />
-                        <input type="text" value={formData.city} onChange={e => setFormData(p => ({ ...p, city: e.target.value }))} placeholder="Your city" className={`w-full pl-10 pr-4 py-3.5 bg-white/5 border ${errors.city ? 'border-red-500' : 'border-white/10'} rounded-xl text-white placeholder-white/30 focus:border-amber-500/50 text-base`} />
+                        <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#1C1917]/30" />
+                        <input type="text" value={formData.city} onChange={e => setFormData(p => ({ ...p, city: e.target.value }))} placeholder="Your city" className={`w-full pl-10 pr-4 py-3.5 bg-white border ${errors.city ? 'border-red-500' : 'border-[#E8D5A3]'} rounded-sm text-[#1C1917] placeholder-[#8A837A] focus:border-[#C9A227] text-base`} />
                       </div>
                       {errors.city && <p className="text-xs text-red-400 mt-1">{errors.city}</p>}
                     </div>
@@ -482,10 +476,10 @@ export default function JoinModal({
 
                   {(activeTab === 'member' || activeTab === 'leader') && (
                     <div>
-                      <label className="block text-xs font-medium text-white/60 mb-1.5">Referral Code (Optional)</label>
+                      <label className="block text-xs font-medium text-[#1C1917]/60 mb-1.5">Referral Code (Optional)</label>
                       <div className="relative">
-                        <Tag className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/30" />
-                        <input type="text" value={formData.referralCode} onChange={e => setFormData(p => ({ ...p, referralCode: e.target.value.toUpperCase() }))} placeholder="Enter referral code" className="w-full pl-10 pr-4 py-3.5 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/30 focus:border-amber-500/50 text-base uppercase" />
+                        <Tag className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#1C1917]/30" />
+                        <input type="text" value={formData.referralCode} onChange={e => setFormData(p => ({ ...p, referralCode: e.target.value.toUpperCase() }))} placeholder="Enter referral code" className="w-full pl-10 pr-4 py-3.5 bg-white border border-[#E8D5A3] rounded-sm text-[#1C1917] placeholder-[#8A837A] focus:border-[#C9A227] text-base uppercase" />
                       </div>
                     </div>
                   )}
@@ -495,47 +489,46 @@ export default function JoinModal({
                     whileTap={{ scale: 0.98 }}
                     type="submit"
                     disabled={sendingOTP}
-                    className={`w-full py-4 rounded-xl font-semibold text-base shadow-lg transition-all disabled:opacity-50 flex items-center justify-center gap-2 ${
-                      activeTab === 'member' ? 'bg-gradient-to-r from-amber-500 to-yellow-500 text-purple-900 shadow-amber-500/30' :
-                      activeTab === 'leader' ? 'bg-gradient-to-r from-purple-500 to-pink-500 text-white shadow-purple-500/30' :
-                      'bg-gradient-to-r from-blue-500 to-cyan-500 text-white shadow-blue-500/30'
+                    className={`w-full py-4 rounded-sm font-semibold text-base shadow-lg transition-all disabled:opacity-50 flex items-center justify-center gap-2 ${
+                      activeTab === 'member' ? 'bg-[#1C1917] text-white' :
+                      activeTab === 'leader' ? 'bg-[#1C1917] text-white' :
+                      'bg-[#1C1917] text-white'
                     }`}
                   >
                     {sendingOTP ? <Loader2 className="w-5 h-5 animate-spin" /> : (
                       <>
-                        <Sparkles className="w-4 h-4" />
                         Send OTP
                         <ArrowRight className="w-4 h-4" />
                       </>
                     )}
                   </motion.button>
-                  <p className="text-center text-xs text-white/40">By joining, you agree to our Terms & Privacy Policy</p>
+                  <p className="text-center text-xs text-[#1C1917]/40">By joining, you agree to our Terms & Privacy Policy</p>
                 </motion.form>
               )}
 
               {step === 'otp' && (
                 <motion.form initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} onSubmit={handleVerifyOTP} className="space-y-4" autoComplete="one-time-code">
-                  <div className="p-4 bg-green-500/10 border border-green-500/30 rounded-xl">
-                    <p className="text-sm text-green-300 flex items-center gap-2">
+                  <div className="p-4 bg-[#FFF8EE] border border-[#E8D5A3] rounded-sm">
+                    <p className="text-sm text-[#1C1917] flex items-center gap-2">
                       <CheckCircle className="w-4 h-4" />
                       OTP sent to +91 {formData.mobile}
                     </p>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-medium text-white/60 mb-1.5">Enter OTP</label>
+                    <label className="block text-xs font-medium text-[#1C1917]/60 mb-1.5">Enter OTP</label>
                     <input
                       key={otpFieldKey}
                       {...otpInputProps}
                       value={otp}
                       onChange={e => setOtp(e.target.value.replace(/\D/g, '').slice(0, 6))}
                       placeholder="6-digit OTP"
-                      className="w-full px-4 py-3.5 bg-white/5 border border-white/10 rounded-xl text-white text-center text-2xl font-mono tracking-widest focus:border-amber-500/50"
+                      className="w-full px-4 py-3.5 bg-white border border-[#E8D5A3] rounded-sm text-[#1C1917] text-center text-2xl font-mono tracking-widest focus:border-[#C9A227]"
                       autoFocus
                       disabled={loading}
                     />
                     {errors.otp && <p className="text-xs text-red-400 mt-1">{errors.otp}</p>}
-                    <p className="text-[11px] text-white/40 mt-2">
+                    <p className="text-[11px] text-[#1C1917]/40 mt-2">
                       Copy the OTP from SMS, then tap Paste OTP (browsers cannot read SMS automatically).
                     </p>
                     <button
@@ -545,7 +538,7 @@ export default function JoinModal({
                         if (code) setOtp(code);
                         else setErrors({ otp: 'Copy the OTP from SMS first, then tap Paste OTP' });
                       }}
-                      className="mt-2 w-full py-2.5 rounded-xl border border-amber-500/30 text-amber-300 text-sm font-semibold"
+                      className="mt-2 w-full py-2.5 rounded-sm border border-[#E8D5A3] text-[#1C1917] text-sm font-semibold"
                     >
                       Paste OTP from SMS
                     </button>
@@ -556,7 +549,7 @@ export default function JoinModal({
                     whileTap={{ scale: 0.98 }}
                     type="submit"
                     disabled={loading || otp.length !== 6}
-                    className="w-full py-4 rounded-xl font-semibold text-base bg-gradient-to-r from-green-500 to-emerald-600 text-white shadow-lg disabled:opacity-50 flex items-center justify-center gap-2"
+                    className="w-full py-4 rounded-sm font-semibold text-base bg-[#1C1917] text-white disabled:opacity-50 flex items-center justify-center gap-2"
                   >
                     {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : (
                       <>
@@ -569,10 +562,10 @@ export default function JoinModal({
                   </motion.button>
 
                   <div className="flex items-center justify-between">
-                    <button type="button" onClick={() => { setStep('form'); setOtp(''); setErrors({}); }} className="text-sm text-white/50 hover:text-white flex items-center gap-1">
+                    <button type="button" onClick={() => { setStep('form'); setOtp(''); setErrors({}); }} className="text-sm text-[#1C1917]/50 hover:text-[#1C1917] flex items-center gap-1">
                       <ArrowLeft className="w-4 h-4" /> Back
                     </button>
-                    <button type="button" onClick={handleResendOTP} className="text-sm text-amber-400 hover:text-amber-300 font-medium">
+                    <button type="button" onClick={handleResendOTP} className="text-sm text-[#C9A227] hover:text-[#A07812] font-medium">
                       Resend OTP
                     </button>
                   </div>
@@ -581,13 +574,13 @@ export default function JoinModal({
 
               {step === 'payment' && (
                 <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} className="space-y-4">
-                  <div className="p-4 bg-amber-500/10 border border-amber-500/30 rounded-xl">
-                    <p className="text-sm text-amber-200 font-semibold mb-1">
+                  <div className="p-4 bg-[#FFF8EE] border border-[#E8D5A3] rounded-sm">
+                    <p className="text-sm text-[#1C1917] font-semibold mb-1">
                       {activeTab === 'leader'
                         ? 'Payment required to join as a Leader'
                         : 'Payment required to become a member'}
                     </p>
-                    <p className="text-xs text-amber-200/70">
+                    <p className="text-xs text-[#6B645C]">
                       Without this payment you will not be registered. Amount is held 12 months for gold redemption.
                       {activeTab === 'leader'
                         ? ` L1 (${BUSINESS_RULES.level1Percent}%) & L2 (${BUSINESS_RULES.level2Percent}%) work the same as for members. Leader ${BUSINESS_RULES.leaderPercent}% after ${BUSINESS_RULES.leaderTeamRequirement} team.`
@@ -595,23 +588,23 @@ export default function JoinModal({
                     </p>
                   </div>
 
-                  <div className="p-4 bg-white/5 rounded-xl space-y-2 text-sm">
-                    <div className="flex justify-between text-white/70">
+                  <div className="p-4 bg-white rounded-sm space-y-2 text-sm">
+                    <div className="flex justify-between text-[#1C1917]/70">
                       <span>Name</span>
-                      <span className="text-white font-medium">{formData.name}</span>
+                      <span className="text-[#1C1917] font-medium">{formData.name}</span>
                     </div>
-                    <div className="flex justify-between text-white/70">
+                    <div className="flex justify-between text-[#1C1917]/70">
                       <span>Mobile</span>
-                      <span className="text-white font-medium">+91 {formData.mobile}</span>
+                      <span className="text-[#1C1917] font-medium">+91 {formData.mobile}</span>
                     </div>
-                    <div className="flex justify-between text-white/70">
+                    <div className="flex justify-between text-[#1C1917]/70">
                       <span>Investment</span>
-                      <span className="text-amber-400 font-bold">₹{Number(formData.investmentAmount).toLocaleString()}</span>
+                      <span className="text-[#C9A227] font-bold">₹{Number(formData.investmentAmount).toLocaleString()}</span>
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-medium text-white/60 mb-1.5">
+                    <label className="block text-xs font-medium text-[#1C1917]/60 mb-1.5">
                       Monthly Autopay amount (₹{BUSINESS_RULES.minJoinInvestment}–₹
                       {BUSINESS_RULES.maxJoinInvestment})
                     </label>
@@ -621,9 +614,9 @@ export default function JoinModal({
                       max={BUSINESS_RULES.maxJoinInvestment}
                       value={formData.investmentAmount}
                       onChange={e => setFormData(p => ({ ...p, investmentAmount: e.target.value }))}
-                      className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white focus:border-amber-500/50"
+                      className="w-full px-4 py-3 bg-white border border-[#E8D5A3] rounded-sm text-[#1C1917] focus:border-[#C9A227]"
                     />
-                    <p className="text-[11px] text-emerald-300/80 mt-1.5">
+                    <p className="text-[11px] text-[#6B645C] mt-1.5">
                       UPI Autopay for {BUSINESS_RULES.autopayMonths} months — same amount every month.
                     </p>
                   </div>
@@ -635,7 +628,7 @@ export default function JoinModal({
                       Number(formData.investmentAmount) > BUSINESS_RULES.maxJoinInvestment
                     }
                     onClick={openRazorpayCheckout}
-                    className="w-full py-4 rounded-xl font-semibold bg-gradient-to-r from-green-500 to-emerald-600 text-white shadow-lg disabled:opacity-50 flex items-center justify-center gap-2"
+                    className="w-full py-4 font-semibold bg-[#1C1917] text-white hover:bg-[#C9A227] disabled:opacity-50 flex items-center justify-center gap-2"
                   >
                     <CreditCard className="w-5 h-5" />
                     Start Autopay ₹{Number(formData.investmentAmount || 0).toLocaleString()}/mo & Join
@@ -644,11 +637,11 @@ export default function JoinModal({
                   <button
                     type="button"
                     onClick={() => { setStep('otp'); setErrors({}); }}
-                    className="w-full text-sm text-white/50 hover:text-white flex items-center justify-center gap-1"
+                    className="w-full text-sm text-[#1C1917]/50 hover:text-[#1C1917] flex items-center justify-center gap-1"
                   >
                     <ArrowLeft className="w-4 h-4" /> Back
                   </button>
-                  <p className="text-center text-[11px] text-red-300/80">
+                  <p className="text-center text-[11px] text-red-700">
                     Closing without payment = you will NOT be registered.
                   </p>
                 </motion.div>
@@ -660,12 +653,12 @@ export default function JoinModal({
                     initial={{ scale: 0 }}
                     animate={{ scale: 1 }}
                     transition={{ type: 'spring', delay: 0.2 }}
-                    className="w-20 h-20 bg-gradient-to-br from-green-400 to-emerald-500 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg shadow-green-500/30"
+                    className="w-20 h-20 bg-[#1C1917] rounded-full flex items-center justify-center mx-auto mb-4"
                   >
                     <CheckCircle className="w-10 h-10 text-white" />
                   </motion.div>
-                  <h3 className="text-xl font-bold text-white mb-2">Welcome to Jewellbox Club!</h3>
-                  <p className="text-sm text-white/60 mb-2">
+                  <h3 className="text-xl font-bold text-[#1C1917] mb-2">Welcome to Jewellbox Club!</h3>
+                  <p className="text-sm text-[#1C1917]/60 mb-2">
                     {activeTab === 'leader'
                       ? `₹${Number(formData.investmentAmount).toLocaleString()}/mo Autopay as Leader — opening dashboard…`
                       : activeTab === 'member'
@@ -673,12 +666,12 @@ export default function JoinModal({
                         : 'Redirecting…'}
                   </p>
                   {(activeTab === 'member' || activeTab === 'leader') && (
-                    <p className="text-xs text-emerald-300/80">
+                    <p className="text-xs text-[#6B645C]">
                       Autopay active for {BUSINESS_RULES.autopayMonths} months at the same amount.
                     </p>
                   )}
                   {activeTab === 'leader' && (
-                    <p className="text-xs text-amber-300/80 mt-1">
+                    <p className="text-xs text-[#C9A227] mt-1">
                       Grow your team to {BUSINESS_RULES.leaderTeamRequirement} to unlock Leader{' '}
                       {BUSINESS_RULES.leaderPercent}% income.
                     </p>

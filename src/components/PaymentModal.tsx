@@ -125,34 +125,34 @@ export default function PaymentModal({
             initial={{ scale: 0.9, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0.9, opacity: 0 }}
-            className="bg-gradient-to-b from-slate-900 to-purple-950 rounded-2xl max-w-md w-full p-6 border border-amber-500/20 shadow-2xl"
+            className="bg-[#FFFFFF] max-w-md w-full p-6 border border-[#E8D5A3] shadow-2xl"
             onClick={e => e.stopPropagation()}
           >
             <div className="flex items-center justify-between mb-6">
-              <h3 className="text-2xl font-bold text-white">Payment</h3>
+              <h3 className="text-2xl font-[var(--font-heading)] text-[#1C1917]">Payment</h3>
               <button
                 onClick={onClose}
-                className="p-2 hover:bg-white/10 rounded-lg transition-colors"
+                className="p-2 hover:bg-[#FFF8EE] transition-colors"
                 disabled={isProcessing}
               >
-                <X className="w-5 h-5 text-white" />
+                <X className="w-5 h-5 text-[#1C1917]" />
               </button>
             </div>
 
             {paymentStatus === 'success' && (
               <div className="text-center py-8">
-                <CheckCircle className="w-16 h-16 text-green-400 mx-auto mb-3" />
-                <h4 className="text-xl font-bold text-white">Payment Successful!</h4>
+                <CheckCircle className="w-16 h-16 text-[#C9A227] mx-auto mb-3" />
+                <h4 className="text-xl font-[var(--font-heading)] text-[#1C1917]">Payment successful</h4>
               </div>
             )}
 
             {paymentStatus === 'failure' && (
               <div className="text-center py-6">
-                <AlertCircle className="w-16 h-16 text-red-400 mx-auto mb-3" />
-                <h4 className="text-xl font-bold text-white mb-2">Payment Failed</h4>
+                <AlertCircle className="w-16 h-16 text-red-600 mx-auto mb-3" />
+                <h4 className="text-xl font-[var(--font-heading)] text-[#1C1917] mb-2">Payment failed</h4>
                 <button
                   onClick={() => setPaymentStatus('idle')}
-                  className="px-6 py-2 bg-white/10 rounded-xl text-white text-sm"
+                  className="px-6 py-2 border border-[#E8D5A3] text-[#1C1917] text-sm"
                 >
                   Try Again
                 </button>
@@ -161,25 +161,25 @@ export default function PaymentModal({
 
             {paymentStatus === 'idle' && (
               <>
-                <div className="bg-white/5 rounded-xl p-4 mb-6 border border-white/10">
+                <div className="bg-[#FFF8EE] p-4 mb-6 border border-[#E8D5A3]">
                   <div className="flex justify-between mb-2">
-                    <span className="text-sm text-white/60">
+                    <span className="text-sm text-[#6B645C]">
                       {autopay ? 'Monthly Autopay' : 'Amount'}
                     </span>
-                    <span className="text-2xl font-bold text-amber-400">
+                    <span className="text-2xl font-[var(--font-heading)] text-[#1C1917]">
                       {formatAmount(amount)}
                     </span>
                   </div>
-                  <p className="text-xs text-white/50">{description}</p>
+                  <p className="text-xs text-[#6B645C]">{description}</p>
                   {autopay && (
-                    <p className="text-xs text-emerald-300/90 mt-2">
+                    <p className="text-xs text-[#6B645C] mt-2">
                       Same amount every month for 24 months via UPI Autopay. Approve once — then
                       auto-debit on the same date.
                     </p>
                   )}
                 </div>
 
-                <p className="text-xs text-white/50 mb-4 text-center">
+                <p className="text-xs text-[#6B645C] mb-4 text-center">
                   {autopay
                     ? 'Razorpay opens UPI Autopay mandate. Window closes when first payment is confirmed.'
                     : 'Pay on Razorpay / UPI. Window closes automatically when payment is confirmed.'}
@@ -189,7 +189,7 @@ export default function PaymentModal({
                   type="button"
                   onClick={() => void handlePayment()}
                   disabled={isProcessing || amount < 1}
-                  className="w-full py-4 bg-gradient-to-r from-amber-500 to-yellow-500 text-purple-900 font-bold rounded-xl disabled:opacity-50 flex items-center justify-center gap-2"
+                  className="w-full py-4 bg-[#1C1917] text-white font-semibold disabled:opacity-50 flex items-center justify-center gap-2 hover:bg-[#C9A227]"
                 >
                   {isProcessing ? (
                     <>
@@ -211,7 +211,7 @@ export default function PaymentModal({
                     type="button"
                     onClick={handleDemoPay}
                     disabled={isProcessing}
-                    className="w-full mt-3 py-3 text-sm text-amber-300/80 border border-amber-500/20 rounded-xl"
+                    className="w-full mt-3 py-3 text-sm text-[#1C1917] border border-[#E8D5A3]"
                   >
                     Simulate payment (demo)
                   </button>
